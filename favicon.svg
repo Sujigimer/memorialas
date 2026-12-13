@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Memorialas">
+  <rect width="64" height="64" rx="32" fill="#14110f"/>
+  <path d="M18 48V16h8l6 17 6-17h8v32h-7V28L34 48h-4l-5-20v20z" fill="#fffaf2"/>
+</svg>

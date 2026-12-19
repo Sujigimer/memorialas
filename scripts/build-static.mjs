@@ -5,18 +5,25 @@ import {
   buildContentPages,
   getExtraHomeService,
   getHomeLinkSet,
-  getHomeProjectPath,
-  getHomeResources,
+  assetVersion,
+  getProjectPath,
+  getGuidePath,
+  getServicePath,
+  guideCard,
+  photoTag,
+  portfolioOrder,
+  projectCard,
+  sitemapImages,
   getHomeServicePath
 } from "./build-content-pages.mjs";
-import { phonePretty, ui } from "./seo-content.mjs";
+import { guides, phonePretty, services, ui } from "./seo-content.mjs";
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
-const siteUrl = "https://memorialas.lt";
+const siteUrl = "https://www.memorialas.lt";
 const phoneRaw = phonePretty.replaceAll(" ", "");
 const email = "info@memorialas.lt";
-const assetVersion = "20260715-1";
-const heroImage = "granito-kapaviete-juoda-raudona-plokste.webp";
+const heroImage = "paminklas-su-angelu-sode.webp";
+const featureImage = "granito-knyga.webp";
 const contactImage = "juodo-granito-antkapis-su-pilku-akcentu.webp";
 
 const routes = {
@@ -38,30 +45,20 @@ const content = {
     languageLabel: "Kalbos pasirinkimas",
     brandLabel: "Memorialas pradžia",
     nav: { works: "Darbai", services: "Paslaugos", process: "Procesas", faq: "DUK" },
-    heroEyebrow: "Granitiniai antkapiai ir kapavietės",
-    heroLead:
-      "Šiuolaikiški paminklai, antkapiai ir pilnai įrengtos kapavietės, kuriuose santūrumas, medžiaga ir atmintis susitinka viename tiksliame sprendime.",
+    heroEyebrow: "Granitiniai paminklai ir antkapiai",
+    heroLead: "Kuriame kapavietes, kuriose gera prisiminti artimuosius. Padedame išsirinkti akmenį, suderinti užrašą ir numatyti vietą gėlėms.",
     callCta: "Skambinti",
     worksCta: "Peržiūrėti darbus",
-    heroNoteLabel: "Paslaugos akcentas",
-    heroNoteTitle: "Individualus projektas",
-    heroNoteText: "Granitas, forma, užrašai, įrengimas",
-    introPrimary: "Kapavietė gali būti rami, aiški ir ilgaamžė be pertekliaus.",
-    introSecondary:
-      "Projektuojame taip, kad vaizdas išliktų orus po metų, dešimtmečio ir kasdienėje priežiūroje.",
     aboutEyebrow: "Akmens studija",
     aboutTitle: "Modernūs antkapiai, kuriuose jaukumas susitinka su amžinybe.",
     aboutText: [
       "Memorialas kuria granitinius paminklus ir kapavietes, kurios dera su kapinių aplinka, šeimos istorija ir praktiniu priežiūros ritmu. Mūsų kryptis - švarios proporcijos, kokybiškas poliravimas, tikslus užrašas ir subtilios detalės.",
       "Dirbame su juodu, pilku, rausvu ir rudu granitu, deriname plokštes, skaldą, bortelius, kryžius, portretus, augalinius motyvus ir graviruotus elementus. Kiekvienas projektas pradedamas nuo pokalbio apie žmogų, vietą ir pageidaujamą nuotaiką."
     ],
-    catalogEyebrow: "Darbų katalogas",
-    catalogTitle: "Antkapiai, paminklai ir kapaviečių įrengimo pavyzdžiai",
-    catalogText:
-      "Žemiau - skirtingos kryptys: vientisos granito plokštės, kompoziciniai paminklai, klasikiniai kryžiai, portretai, šviesaus akmens kontrastai ir mažai priežiūros reikalaujantys kapaviečių sprendimai.",
-    viewWork: "Žiūrėti darbą",
+    catalogTitle: "Atlikti darbai",
+    catalogText: "Palyginkite paminklų formas, granito atspalvius ir skirtingus būdus įrengti gėlyną.",
     servicesEyebrow: "Paslaugos",
-    servicesTitle: "Viskas vienai ramiai, išbaigtai kapavietei",
+    servicesTitle: "Nuo paminklo gamybos iki kapavietės įrengimo",
     choiceEyebrow: "Kaip pasirinkti",
     choiceTitle: "Geras paminklas prasideda nuo proporcijos, o ne nuo ornamentų.",
     choiceText: [
@@ -75,23 +72,24 @@ const content = {
     faqIntro:
       "Jei turite kapavietės nuotrauką ar mintį dėl stiliaus, paskambinkite. Trumpas pokalbis dažnai padeda greitai suprasti kryptį.",
     contactEyebrow: "Kontaktai",
-    contactTitle: "Pasikalbėkime apie kapavietę, kuri turi išlikti graži ilgai.",
-    contactText: "Paskambinkite dėl konsultacijos, projekto krypties ar darbų aptarimo.",
+    contactTitle: "Aptarkime jūsų kapavietę",
+    contactText: "Paskambinkite arba atsiųskite kapavietės nuotrauką ir apytikslius matmenis. Pasiūlysime, kaip pritaikyti jums patikusį pavyzdį.",
     footerText: "Modernūs antkapiai, paminklai ir kapaviečių įrengimas.",
     localBusinessDescription:
       "Granitinių antkapių, paminklų ir kapaviečių įrengimo darbai pagal individualų projektą.",
     offerCatalogName: "Memorialas paslaugos",
     areaServed: "Lietuva",
+    illustration: "DI iliustracija",
     images: {
-      heroAlt: "Poliruoto granito kapavietė su juodo ir rausvo granito plokštėmis",
-      featureAlt: "Išbaigta granito kapavietė su poliruotomis plokštėmis",
+      heroAlt: "Paminklo su angelu ir gėlynu tarp medžių vizualizacija",
+      featureAlt: "Atverstos granito knygos vizualizacija",
       contactAlt: "Juodo granito kapavietė su moderniu paminklu"
     },
     works: [
       {
         file: "poliruoto-granito-antkapis-rudas-juodas.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Vientisas granitas",
         title: "Poliruoto granito kapavietė",
         text: "Rausvo ir juodo granito derinys su ramiu, veidrodiniu paviršiumi.",
@@ -99,9 +97,8 @@ const content = {
       },
       {
         file: "modernus-paminklas-su-geliu-motyvu.webp",
-        width: 1070,
-        height: 1456,
-        modifier: "work-card--tall",
+        width: 1086,
+        height: 1448,
         type: "Individuali forma",
         title: "Paminklas su augaliniu motyvu",
         text: "Švelni forma, kontrastingas granitas ir aiškiai skaitomas užrašas.",
@@ -109,8 +106,8 @@ const content = {
       },
       {
         file: "kapaviete-su-rudu-granitu-ir-smeliu.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Mažiau priežiūros",
         title: "Granito rėmas su užpildu",
         text: "Šiltesnė spalva, aiški kompozicija ir praktiškas kapavietės zonavimas.",
@@ -118,8 +115,8 @@ const content = {
       },
       {
         file: "raudono-granito-paminklas-su-portretais.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Portretai ir graviravimas",
         title: "Raudono granito paminklas",
         text: "Asmeniškas sprendimas su portretais, kryžiumi ir tiksliu užrašu.",
@@ -127,9 +124,8 @@ const content = {
       },
       {
         file: "dviguba-granito-kapaviete-su-dekoru.webp",
-        width: 1456,
-        height: 970,
-        modifier: "work-card--wide",
+        width: 1448,
+        height: 1086,
         type: "Dviguba kapavietė",
         title: "Kompozicija su dekoru",
         text: "Stipri centrinė ašis, akmens ornamentas ir derantis šeimos paminklas.",
@@ -137,8 +133,8 @@ const content = {
       },
       {
         file: "juodo-granito-antkapis-su-pilku-akcentu.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Minimalistinė kryptis",
         title: "Juodas granitas su šviesiu akcentu",
         text: "Švari geometrija, subtilus kontrastas ir itin santūri visuma.",
@@ -183,8 +179,8 @@ const content = {
     ],
     faq: [
       {
-        q: "Kuo skiriasi antkapis, paminklas ir pilnai įrengta kapavietė?",
-        a: "Paminklas yra vertikalus atminimo akcentas. Antkapis dažnai apima paminklą ir horizontalius granito elementus. Pilnai įrengta kapavietė gali turėti plokštes, bortelius, skaldą, dekorą ir takelį."
+        q: "Kuo skiriasi antkapis, paminklas ir visa kapavietė?",
+        a: "Paminklas yra vertikalus atminimo akcentas. Antkapis dažnai apima paminklą ir horizontalius granito elementus. Visa kapavietė gali turėti plokštes, bortelius, skaldą, dekorą ir takelį."
       },
       {
         q: "Kokį granitą rinktis?",
@@ -215,30 +211,20 @@ const content = {
     languageLabel: "Language selection",
     brandLabel: "Memorialas home",
     nav: { works: "Work", services: "Services", process: "Process", faq: "FAQ" },
-    heroEyebrow: "Granite headstones and grave settings",
-    heroLead:
-      "Contemporary monuments, headstones and complete grave settings where restraint, material and memory meet in one precise composition.",
+    heroEyebrow: "Granite headstones and memorials",
+    heroLead: "We create quiet places to remember the people you love. We’ll help you choose the stone, plan the inscription and leave room for flowers.",
     callCta: "Call",
     worksCta: "View work",
-    heroNoteLabel: "Service highlight",
-    heroNoteTitle: "Individual project",
-    heroNoteText: "Granite, form, inscriptions, installation",
-    introPrimary: "A grave setting can be calm, clear and lasting without excess.",
-    introSecondary:
-      "We design so the result remains dignified after a year, after a decade and in everyday care.",
     aboutEyebrow: "Stone studio",
     aboutTitle: "Modern headstones where warmth meets eternity.",
     aboutText: [
       "Memorialas creates granite memorials and grave settings that fit the cemetery environment, family history and practical rhythm of care. Our direction is clean proportion, quality polishing, precise inscriptions and subtle detail.",
       "We work with black, grey, red and brown granite, combining slabs, gravel, borders, crosses, portraits, botanical motifs and engraved elements. Every project begins with a conversation about the person, the place and the desired mood."
     ],
-    catalogEyebrow: "Work catalog",
-    catalogTitle: "Examples of headstones, monuments and grave settings",
-    catalogText:
-      "Below are different directions: full granite slabs, composed monuments, classic crosses, portraits, pale-stone contrasts and grave settings designed for easier care.",
-    viewWork: "View work",
+    catalogTitle: "Selected projects",
+    catalogText: "Compare headstone shapes, granite colours and different ways to make room for flowers.",
     servicesEyebrow: "Services",
-    servicesTitle: "Everything for one calm, complete grave setting",
+    servicesTitle: "From carving the headstone to installing the memorial",
     choiceEyebrow: "How to choose",
     choiceTitle: "A good memorial begins with proportion, not ornament.",
     choiceText: [
@@ -252,23 +238,24 @@ const content = {
     faqIntro:
       "If you have a photo of the grave or an idea of the style, call us. A short conversation often helps define the direction quickly.",
     contactEyebrow: "Contact",
-    contactTitle: "Let us talk about a grave setting that should remain beautiful for a long time.",
-    contactText: "Call for a consultation, design direction or project discussion.",
+    contactTitle: "Let’s talk about your memorial",
+    contactText: "Call or email a photo of the plot and its approximate dimensions. We’ll suggest how to adapt the design you like to fit the space.",
     footerText: "Modern headstones, memorial monuments and complete grave settings.",
     localBusinessDescription:
       "Granite headstones, memorial monuments and complete grave setting installation based on an individual project.",
     offerCatalogName: "Memorialas services",
     areaServed: "Lithuania",
+    illustration: "AI illustration",
     images: {
-      heroAlt: "Polished granite grave setting with black and red granite slabs",
-      featureAlt: "Complete granite grave setting with polished slabs",
+      heroAlt: "Illustration of an angel memorial and flower beds among trees",
+      featureAlt: "Illustration of an open book carved in granite",
       contactAlt: "Black granite grave setting with a modern monument"
     },
     works: [
       {
         file: "poliruoto-granito-antkapis-rudas-juodas.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Full granite",
         title: "Polished granite grave setting",
         text: "A red and black granite combination with a calm, mirror-like surface.",
@@ -276,9 +263,8 @@ const content = {
       },
       {
         file: "modernus-paminklas-su-geliu-motyvu.webp",
-        width: 1070,
-        height: 1456,
-        modifier: "work-card--tall",
+        width: 1086,
+        height: 1448,
         type: "Individual form",
         title: "Monument with a botanical motif",
         text: "A soft form, contrasting granite and a clear, readable inscription.",
@@ -286,8 +272,8 @@ const content = {
       },
       {
         file: "kapaviete-su-rudu-granitu-ir-smeliu.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Easier care",
         title: "Granite border with infill",
         text: "A warmer color, clear composition and practical zoning of the grave.",
@@ -295,8 +281,8 @@ const content = {
       },
       {
         file: "raudono-granito-paminklas-su-portretais.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Portraits and engraving",
         title: "Red granite monument",
         text: "A personal solution with portraits, a cross and precise lettering.",
@@ -304,9 +290,8 @@ const content = {
       },
       {
         file: "dviguba-granito-kapaviete-su-dekoru.webp",
-        width: 1456,
-        height: 970,
-        modifier: "work-card--wide",
+        width: 1448,
+        height: 1086,
         type: "Double grave",
         title: "Composition with decor",
         text: "A strong central axis, stone ornament and a matching family monument.",
@@ -314,8 +299,8 @@ const content = {
       },
       {
         file: "juodo-granito-antkapis-su-pilku-akcentu.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Minimal direction",
         title: "Black granite with a light accent",
         text: "Clean geometry, subtle contrast and a very restrained whole.",
@@ -380,30 +365,20 @@ const content = {
     languageLabel: "Выбор языка",
     brandLabel: "Memorialas главная",
     nav: { works: "Работы", services: "Услуги", process: "Процесс", faq: "FAQ" },
-    heroEyebrow: "Гранитные надгробия и оформление могил",
-    heroLead:
-      "Современные памятники, надгробия и полностью оформленные места захоронения, где сдержанность, материал и память соединяются в точном решении.",
+    heroEyebrow: "Гранитные памятники и надгробия",
+    heroLead: "Мы создаём места, куда хочется прийти и вспомнить близких. Поможем выбрать камень, продумать надпись и оставить место для цветов.",
     callCta: "Позвонить",
     worksCta: "Смотреть работы",
-    heroNoteLabel: "Акцент услуги",
-    heroNoteTitle: "Индивидуальный проект",
-    heroNoteText: "Гранит, форма, надписи, монтаж",
-    introPrimary: "Место памяти может быть спокойным, ясным и долговечным без лишнего.",
-    introSecondary:
-      "Мы проектируем так, чтобы образ оставался достойным через год, через десятилетие и в ежедневном уходе.",
     aboutEyebrow: "Студия камня",
     aboutTitle: "Современные надгробия, в которых теплота встречается с вечностью.",
     aboutText: [
       "Memorialas создает гранитные памятники и оформление могил, которые сочетаются с окружением кладбища, семейной историей и практичным уходом. Наше направление - чистые пропорции, качественная полировка, точные надписи и деликатные детали.",
       "Мы работаем с черным, серым, красным и коричневым гранитом, сочетаем плиты, щебень, бордюры, кресты, портреты, растительные мотивы и гравировку. Каждый проект начинается с разговора о человеке, месте и желаемом настроении."
     ],
-    catalogEyebrow: "Каталог работ",
-    catalogTitle: "Примеры надгробий, памятников и оформления могил",
-    catalogText:
-      "Ниже - разные направления: цельные гранитные плиты, композиционные памятники, классические кресты, портреты, контрасты светлого камня и решения, требующие меньше ухода.",
-    viewWork: "Смотреть работу",
+    catalogTitle: "Наши работы",
+    catalogText: "Сравните формы памятников, оттенки гранита и варианты расположения цветников.",
     servicesEyebrow: "Услуги",
-    servicesTitle: "Все для спокойного и завершенного оформления могилы",
+    servicesTitle: "От изготовления памятника до обустройства могилы",
     choiceEyebrow: "Как выбрать",
     choiceTitle: "Хороший памятник начинается с пропорции, а не с орнамента.",
     choiceText: [
@@ -417,23 +392,24 @@ const content = {
     faqIntro:
       "Если у вас есть фото места или идея по стилю, позвоните. Короткий разговор часто помогает быстро понять направление.",
     contactEyebrow: "Контакты",
-    contactTitle: "Обсудим место памяти, которое должно оставаться красивым долго.",
-    contactText: "Позвоните для консультации, обсуждения проекта или направления дизайна.",
+    contactTitle: "Обсудим оформление могилы",
+    contactText: "Позвоните или пришлите фотографию участка и его примерные размеры. Мы подскажем, как адаптировать понравившийся проект.",
     footerText: "Современные надгробия, памятники и оформление могил.",
     localBusinessDescription:
       "Изготовление гранитных надгробий, памятников и комплексное оформление могил по индивидуальному проекту.",
     offerCatalogName: "Услуги Memorialas",
     areaServed: "Литва",
+    illustration: "ИИ-иллюстрация",
     images: {
-      heroAlt: "Полированное гранитное оформление могилы с черными и красными плитами",
-      featureAlt: "Завершенное гранитное оформление могилы с полированными плитами",
+      heroAlt: "Визуализация памятника с ангелом и цветником среди деревьев",
+      featureAlt: "Визуализация раскрытой книги из гранита",
       contactAlt: "Черное гранитное оформление могилы с современным памятником"
     },
     works: [
       {
         file: "poliruoto-granito-antkapis-rudas-juodas.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Цельный гранит",
         title: "Полированное гранитное оформление",
         text: "Сочетание красного и черного гранита со спокойной зеркальной поверхностью.",
@@ -441,9 +417,8 @@ const content = {
       },
       {
         file: "modernus-paminklas-su-geliu-motyvu.webp",
-        width: 1070,
-        height: 1456,
-        modifier: "work-card--tall",
+        width: 1086,
+        height: 1448,
         type: "Индивидуальная форма",
         title: "Памятник с растительным мотивом",
         text: "Мягкая форма, контрастный гранит и хорошо читаемая надпись.",
@@ -451,8 +426,8 @@ const content = {
       },
       {
         file: "kapaviete-su-rudu-granitu-ir-smeliu.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Меньше ухода",
         title: "Гранитная рамка с засыпкой",
         text: "Более теплая гамма, ясная композиция и практичное зонирование места.",
@@ -460,8 +435,8 @@ const content = {
       },
       {
         file: "raudono-granito-paminklas-su-portretais.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Портреты и гравировка",
         title: "Памятник из красного гранита",
         text: "Личное решение с портретами, крестом и точной надписью.",
@@ -469,9 +444,8 @@ const content = {
       },
       {
         file: "dviguba-granito-kapaviete-su-dekoru.webp",
-        width: 1456,
-        height: 970,
-        modifier: "work-card--wide",
+        width: 1448,
+        height: 1086,
         type: "Двойное место",
         title: "Композиция с декором",
         text: "Сильная центральная ось, каменный орнамент и сочетающийся семейный памятник.",
@@ -479,8 +453,8 @@ const content = {
       },
       {
         file: "juodo-granito-antkapis-su-pilku-akcentu.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Минимализм",
         title: "Черный гранит со светлым акцентом",
         text: "Чистая геометрия, тонкий контраст и очень сдержанный общий образ.",
@@ -545,30 +519,20 @@ const content = {
     languageLabel: "Wybór języka",
     brandLabel: "Memorialas strona główna",
     nav: { works: "Realizacje", services: "Usługi", process: "Proces", faq: "FAQ" },
-    heroEyebrow: "Granitowe nagrobki i aranżacje grobów",
-    heroLead:
-      "Nowoczesne pomniki, nagrobki i kompletne aranżacje grobów, w których umiar, materiał i pamięć spotykają się w jednym precyzyjnym rozwiązaniu.",
+    heroEyebrow: "Granitowe pomniki i nagrobki",
+    heroLead: "Tworzymy spokojne miejsca pamięci o bliskich. Pomagamy dobrać kamień, zaplanować napis i wyznaczyć miejsce na kwiaty.",
     callCta: "Zadzwoń",
     worksCta: "Zobacz realizacje",
-    heroNoteLabel: "Akcent usługi",
-    heroNoteTitle: "Projekt indywidualny",
-    heroNoteText: "Granit, forma, napisy, montaż",
-    introPrimary: "Miejsce pamięci może być spokojne, czytelne i trwałe bez nadmiaru.",
-    introSecondary:
-      "Projektujemy tak, aby efekt pozostał godny po roku, po dekadzie i w codziennej pielęgnacji.",
     aboutEyebrow: "Studio kamienia",
     aboutTitle: "Nowoczesne nagrobki, w których ciepło spotyka się z wiecznością.",
     aboutText: [
       "Memorialas tworzy granitowe pomniki i aranżacje grobów, które pasują do otoczenia cmentarza, historii rodziny i praktycznego rytmu pielęgnacji. Nasz kierunek to czyste proporcje, jakościowe polerowanie, precyzyjne napisy i subtelne detale.",
       "Pracujemy z czarnym, szarym, czerwonym i brązowym granitem, łączymy płyty, grys, obrzeża, krzyże, portrety, motywy roślinne i elementy grawerowane. Każdy projekt zaczynamy od rozmowy o osobie, miejscu i pożądanym nastroju."
     ],
-    catalogEyebrow: "Katalog realizacji",
-    catalogTitle: "Przykłady nagrobków, pomników i aranżacji grobów",
-    catalogText:
-      "Poniżej różne kierunki: pełne płyty granitowe, pomniki kompozycyjne, klasyczne krzyże, portrety, kontrasty jasnego kamienia oraz rozwiązania wymagające mniej pielęgnacji.",
-    viewWork: "Zobacz realizację",
+    catalogTitle: "Nasze realizacje",
+    catalogText: "Porównaj kształty nagrobków, odcienie granitu i różne układy kwietników.",
     servicesEyebrow: "Usługi",
-    servicesTitle: "Wszystko dla spokojnej i kompletnej aranżacji grobu",
+    servicesTitle: "Od wykonania nagrobka po montaż",
     choiceEyebrow: "Jak wybrać",
     choiceTitle: "Dobry pomnik zaczyna się od proporcji, nie od ornamentu.",
     choiceText: [
@@ -582,23 +546,24 @@ const content = {
     faqIntro:
       "Jeśli masz zdjęcie miejsca lub pomysł na styl, zadzwoń. Krótka rozmowa często pomaga szybko określić kierunek.",
     contactEyebrow: "Kontakt",
-    contactTitle: "Porozmawiajmy o miejscu pamięci, które ma długo pozostać piękne.",
-    contactText: "Zadzwoń w sprawie konsultacji, kierunku projektu lub omówienia prac.",
+    contactTitle: "Porozmawiajmy o nagrobku",
+    contactText: "Zadzwoń lub prześlij zdjęcie miejsca i jego przybliżone wymiary. Podpowiemy, jak dopasować wybrany projekt.",
     footerText: "Nowoczesne nagrobki, pomniki i aranżacje grobów.",
     localBusinessDescription:
       "Granitowe nagrobki, pomniki i kompletne aranżacje grobów według indywidualnego projektu.",
     offerCatalogName: "Usługi Memorialas",
     areaServed: "Litwa",
+    illustration: "Wizualizacja AI",
     images: {
-      heroAlt: "Polerowana granitowa aranżacja grobu z czarnymi i czerwonymi płytami",
-      featureAlt: "Kompletna granitowa aranżacja grobu z polerowanymi płytami",
+      heroAlt: "Wizualizacja pomnika z aniołem i kwietnikiem wśród drzew",
+      featureAlt: "Wizualizacja otwartej księgi z granitu",
       contactAlt: "Czarna granitowa aranżacja grobu z nowoczesnym pomnikiem"
     },
     works: [
       {
         file: "poliruoto-granito-antkapis-rudas-juodas.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Pełny granit",
         title: "Polerowana aranżacja granitowa",
         text: "Połączenie czerwonego i czarnego granitu ze spokojną, lustrzaną powierzchnią.",
@@ -606,9 +571,8 @@ const content = {
       },
       {
         file: "modernus-paminklas-su-geliu-motyvu.webp",
-        width: 1070,
-        height: 1456,
-        modifier: "work-card--tall",
+        width: 1086,
+        height: 1448,
         type: "Forma indywidualna",
         title: "Pomnik z motywem roślinnym",
         text: "Delikatna forma, kontrastowy granit i czytelny napis.",
@@ -616,8 +580,8 @@ const content = {
       },
       {
         file: "kapaviete-su-rudu-granitu-ir-smeliu.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Mniej pielęgnacji",
         title: "Granitowa rama z wypełnieniem",
         text: "Cieplejszy kolor, czytelna kompozycja i praktyczne strefowanie grobu.",
@@ -625,8 +589,8 @@ const content = {
       },
       {
         file: "raudono-granito-paminklas-su-portretais.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Portrety i grawer",
         title: "Pomnik z czerwonego granitu",
         text: "Osobiste rozwiązanie z portretami, krzyżem i precyzyjnym napisem.",
@@ -634,9 +598,8 @@ const content = {
       },
       {
         file: "dviguba-granito-kapaviete-su-dekoru.webp",
-        width: 1456,
-        height: 970,
-        modifier: "work-card--wide",
+        width: 1448,
+        height: 1086,
         type: "Grób podwójny",
         title: "Kompozycja z dekorem",
         text: "Silna oś centralna, kamienny ornament i dopasowany pomnik rodzinny.",
@@ -644,8 +607,8 @@ const content = {
       },
       {
         file: "juodo-granito-antkapis-su-pilku-akcentu.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Minimalizm",
         title: "Czarny granit z jasnym akcentem",
         text: "Czysta geometria, subtelny kontrast i bardzo powściągliwa całość.",
@@ -767,7 +730,8 @@ function makeBusinessSchema(lang, copy) {
         telephone: phoneRaw,
         email,
         logo: `${siteUrl}/favicon.svg`,
-        image: `${siteUrl}/assets/images/${heroImage}`,
+        image: `${siteUrl}/assets/images/kapaviete-su-angelu.webp`,
+        areaServed: { "@type": "Country", name: copy.areaServed },
         contactPoint: {
           "@type": "ContactPoint",
           telephone: phoneRaw,
@@ -778,9 +742,9 @@ function makeBusinessSchema(lang, copy) {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: copy.offerCatalogName,
-          itemListElement: copy.services.map((service) => ({
+          itemListElement: services[lang].map((service, index) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: service.title }
+            itemOffered: { "@type": "Service", name: service.title, url: siteUrl + getServicePath(routes, lang, index) }
           }))
         }
       },
@@ -789,6 +753,7 @@ function makeBusinessSchema(lang, copy) {
         "@id": `${siteUrl}/#website`,
         name: "Memorialas",
         url: `${siteUrl}/`,
+        inLanguage: Object.keys(routes),
         publisher: { "@id": `${siteUrl}/#organization` }
       }
     ]
@@ -811,33 +776,11 @@ function makeFaqSchema(lang, copy) {
   };
 }
 
-function renderWorkCard(work, copy, prefix, lang, index) {
-  const modifier = work.modifier ? ` ${work.modifier}` : "";
-  return `<article class="work-card${modifier}" data-reveal>
-              <figure>
-                <img
-                  src="${prefix}assets/images/${work.file}"
-                  width="${work.width}"
-                  height="${work.height}"
-                  loading="lazy"
-                  alt="${escapeHtml(work.alt)}"
-                />
-              </figure>
-              <div class="work-card__body">
-                <p class="work-card__type">${escapeHtml(work.type)}</p>
-                <h3>${escapeHtml(work.title)}</h3>
-                <p>${escapeHtml(work.text)}</p>
-                <a class="text-link" href="${getHomeProjectPath(routes, lang, index)}">${escapeHtml(copy.viewWork)}</a>
-              </div>
-            </article>`;
-}
-
 function renderPage(lang) {
   const route = routes[lang];
   const copy = content[lang];
   const prefix = assetPrefix(lang);
   const homeLinks = getHomeLinkSet(routes, lang);
-  const homeResources = getHomeResources(routes, lang);
   const featuredServices = [
     ...copy.services.map((service, index) => ({ ...service, path: getHomeServicePath(routes, lang, index) })),
     getExtraHomeService(routes, lang)
@@ -856,11 +799,7 @@ function renderPage(lang) {
     <link rel="canonical" href="${pageUrl(lang)}" />
     ${alternateLinks(lang)}
     <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="${prefix}assets/images/${heroImage}" as="image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-
+    <link rel="preload" href="/assets/fonts/noto-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="${route.ogLocale}" />
     <meta property="og:site_name" content="Memorialas" />
@@ -868,29 +807,18 @@ function renderPage(lang) {
     <meta property="og:description" content="${escapeHtml(copy.ogDescription)}" />
     <meta property="og:url" content="${pageUrl(lang)}" />
     <meta property="og:image" content="${siteUrl}/assets/images/${heroImage}" />
+    <meta property="og:image:alt" content="${escapeHtml(copy.images.heroAlt)}" />
+    <meta property="og:image:width" content="1672" />
+    <meta property="og:image:height" content="941" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag("consent", "default", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        wait_for_update: 500
-      });
-      gtag("js", new Date());
-      gtag("config", "G-GWQ008PKQL", { anonymize_ip: true });
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GWQ008PKQL"></script>
 
     <link rel="stylesheet" href="${prefix}styles.css?v=${assetVersion}" />
     ${jsonScript(businessSchema)}
     ${jsonScript(faqSchema)}
   </head>
   <body data-asset-base="${prefix}assets/images/" data-lang="${lang}" data-privacy-path="${homeLinks.privacy}">
-    <header class="site-header" data-reveal>
+    <header class="site-header">
       <a class="brand" href="#top" aria-label="${escapeHtml(copy.brandLabel)}">
         <span class="brand__mark">M</span>
         <span class="brand__name">Memorialas</span>
@@ -910,17 +838,9 @@ function renderPage(lang) {
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
-        <img
-          class="hero__image"
-          src="${prefix}assets/images/${heroImage}"
-          width="1456"
-          height="970"
-          alt="${escapeHtml(copy.images.heroAlt)}"
-          fetchpriority="high"
-        />
+        ${photoTag({ file: heroImage, width: 1672, height: 941, alt: copy.images.heroAlt }, "(max-width: 720px) 920px, 100vw", true, "hero__image")}
         <div class="hero__shade" aria-hidden="true"></div>
-        <div class="hero__content" data-reveal>
-          <p class="eyebrow">${escapeHtml(copy.heroNoteTitle)}</p>
+        <div class="hero__content">
           <h1 id="hero-title"><span class="hero__brand-name">Memorialas</span><span class="hero__category">${escapeHtml(copy.heroEyebrow)}</span></h1>
           <p class="hero__lead">${escapeHtml(copy.heroLead)}</p>
           <div class="hero__actions">
@@ -928,15 +848,22 @@ function renderPage(lang) {
             <a class="button button--ghost" href="#works">${escapeHtml(copy.worksCta)}</a>
           </div>
         </div>
-        <aside class="hero__note" aria-label="${escapeHtml(copy.heroNoteLabel)}">
-          <span>${escapeHtml(copy.heroNoteTitle)}</span>
-          <strong>${escapeHtml(copy.heroNoteText)}</strong>
-        </aside>
+        <a class="image-credit" href="${getProjectPath(routes, lang, 7)}">${copy.illustration} · <span>${ui[lang].viewProject}</span></a>
       </section>
 
-      <section class="intro-strip" aria-label="Memorialas">
-        <p>${escapeHtml(copy.introPrimary)}</p>
-        <p>${escapeHtml(copy.introSecondary)}</p>
+      <section class="section section--catalog" id="works" aria-labelledby="works-title">
+        <div class="section__inner">
+          <div class="catalog-heading">
+            <div>
+              <h2 id="works-title">${escapeHtml(copy.catalogTitle)}</h2>
+              <p>${escapeHtml(copy.catalogText)}</p>
+            </div>
+            <a class="text-link" href="${homeLinks.works}">${escapeHtml(ui[lang].allWorks)} (${portfolioOrder.length})</a>
+          </div>
+          <div class="catalog-grid">
+            ${portfolioOrder.slice(0, 6).map(index => projectCard(routes, content, lang, index)).join("\n")}
+          </div>
+        </div>
       </section>
 
       <section class="section section--editorial" aria-labelledby="about-title">
@@ -948,21 +875,6 @@ function renderPage(lang) {
           <div class="text-flow" data-reveal>
             ${copy.aboutText.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("\n            ")}
           </div>
-        </div>
-      </section>
-
-      <section class="section section--catalog" id="works" aria-labelledby="works-title">
-        <div class="section__inner">
-          <div class="section-heading" data-reveal>
-            <p class="eyebrow">${escapeHtml(copy.catalogEyebrow)}</p>
-            <h2 id="works-title">${escapeHtml(copy.catalogTitle)}</h2>
-            <p>${escapeHtml(copy.catalogText)}</p>
-          </div>
-
-          <div class="catalog-grid">
-            ${copy.works.map((work, index) => renderWorkCard(work, copy, prefix, lang, index)).join("\n\n            ")}
-          </div>
-          <div class="section-actions" data-reveal><a class="button button--ink" href="${homeLinks.works}">${escapeHtml(ui[lang].allWorks)}</a></div>
         </div>
       </section>
 
@@ -989,13 +901,8 @@ function renderPage(lang) {
 
       <section class="feature-band" aria-labelledby="choice-title">
         <div class="feature-band__image" data-reveal>
-          <img
-            src="${prefix}assets/images/${heroImage}"
-            width="1456"
-            height="970"
-            loading="lazy"
-            alt="${escapeHtml(copy.images.featureAlt)}"
-          />
+          ${photoTag({ file: featureImage, width: 1536, height: 1024, alt: copy.images.featureAlt }, "(max-width: 1080px) 100vw, 55vw")}
+          <a class="image-credit" href="${getProjectPath(routes, lang, 9)}">${copy.illustration} · <span>${ui[lang].viewProject}</span></a>
         </div>
         <div class="feature-band__copy" data-reveal>
           <p class="eyebrow">${escapeHtml(copy.choiceEyebrow)}</p>
@@ -1003,6 +910,7 @@ function renderPage(lang) {
           <div class="text-flow">
             ${copy.choiceText.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("\n            ")}
           </div>
+          <a class="text-link" href="${getGuidePath(routes, lang, 4)}">${escapeHtml(guides[lang][4].title)}</a>
         </div>
       </section>
 
@@ -1034,15 +942,7 @@ function renderPage(lang) {
             <p>${escapeHtml(ui[lang].index.guidesLead)}</p>
           </div>
           <div class="resource-list">
-            ${homeResources
-              .map(
-                (resource) => `<article class="resource-item" data-reveal>
-              <h3>${escapeHtml(resource.title)}</h3>
-              <p>${escapeHtml(resource.description)}</p>
-              <a class="text-link" href="${resource.path}">${escapeHtml(ui[lang].readMore)}</a>
-            </article>`
-              )
-              .join("\n            ")}
+            ${[4, 1, 2].map(index => guideCard(routes, lang, index, "h3")).join("\n")}
           </div>
           <div class="section-actions" data-reveal><a class="button button--ink" href="${homeLinks.guides}">${escapeHtml(ui[lang].allGuides)}</a></div>
         </div>
@@ -1069,13 +969,7 @@ function renderPage(lang) {
       </section>
 
       <section class="contact-band" aria-labelledby="contact-title">
-        <img
-          src="${prefix}assets/images/${contactImage}"
-          width="1456"
-          height="970"
-          loading="lazy"
-          alt="${escapeHtml(copy.images.contactAlt)}"
-        />
+        ${photoTag({ file: contactImage, width: 1448, height: 1086, alt: copy.images.contactAlt }, "100vw")}
         <div class="contact-band__shade" aria-hidden="true"></div>
         <div class="contact-band__content" data-reveal>
           <p class="eyebrow">${escapeHtml(copy.contactEyebrow)}</p>
@@ -1103,6 +997,7 @@ function renderPage(lang) {
         <a href="${homeLinks.works}">${escapeHtml(ui[lang].nav.works)}</a>
         <a href="${homeLinks.guides}">${escapeHtml(ui[lang].nav.guides)}</a>
         <a href="${homeLinks.about}">${escapeHtml(ui[lang].nav.about)}</a>
+        <a href="${homeLinks.contact}">${escapeHtml(copy.contactEyebrow)}</a>
         <a href="${homeLinks.privacy}">${escapeHtml(trustPagesLabel(lang))}</a>
       </nav>
       <div class="site-footer__contact">
@@ -1133,14 +1028,16 @@ function renderSitemap(contentGroups) {
       .join("\n")}\n${indent}<xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${paths.lt}" />`;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${groups
   .flatMap((group) =>
     languages.map(
       (lang) => `  <url>
     <loc>${siteUrl}${group.paths[lang]}</loc>
 ${alternateXml(group.paths, "    ")}
-    <lastmod>2026-08-03</lastmod>
+${(group === homeGroup ? [heroImage, featureImage] : sitemapImages(content, lang, group))
+  .map(file => `    <image:image><image:loc>${siteUrl}/assets/images/${file}</image:loc></image:image>`)
+  .join("\n")}
   </url>`
     )
   )
@@ -1167,3 +1064,4 @@ const contentGroups = buildContentPages({
 });
 
 writeFileSync(join(rootDir, "sitemap.xml"), renderSitemap(contentGroups), "utf8");
+writeFileSync(join(rootDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`, "utf8");

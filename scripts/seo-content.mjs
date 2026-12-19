@@ -1,3 +1,6 @@
+import { coverGuide } from "./cover-guide.mjs";
+import { portfolioAdditions } from "./portfolio.mjs";
+
 export const phonePretty = "+370 628 33583";
 
 export const ui = {
@@ -19,14 +22,14 @@ export const ui = {
     viewService: "Apie paslaugą",
     call: "Skambinti",
     email: "Rašyti el. paštu",
-    scopeTitle: "Kas įeina į sprendimą",
+    scopeTitle: "Kokius darbus atliekame",
     decisionsTitle: "Ką svarbu nuspręsti",
     startTitle: "Ko reikia pirmajam pokalbiui",
     processTitle: "Kaip vyksta darbas",
     faqTitle: "Dažniausi klausimai",
     relatedTitle: "Susiję darbai",
     projectFeatures: "Kompozicijos bruožai",
-    projectConsider: "Ką verta apsvarstyti pritaikant šią kryptį",
+    projectConsider: "Į ką atkreipti dėmesį",
     guidesEyebrow: "Praktinis gidas",
     worksEyebrow: "Atliktų darbų katalogas",
     servicesEyebrow: "Memorialas paslaugos",
@@ -42,9 +45,9 @@ export const ui = {
     index: {
       servicesTitle: "Antkapiai, paminklai ir kapaviečių įrengimas",
       servicesLead: "Nuo individualaus paminklo ir graviruoto užrašo iki visos kapavietės konstrukcijos, granito dangos bei atnaujinimo. Kiekviena paslauga planuojama kaip bendros kompozicijos dalis.",
-      worksTitle: "Antkapių ir kapaviečių darbai",
+      worksTitle: "Paminklų, antkapių ir kapaviečių pavyzdžiai",
       worksLead: "Tikri įgyvendintų kapaviečių pavyzdžiai padeda palyginti proporcijas, granito spalvas, dengimo būdus ir dekoratyvumo lygį.",
-      guidesTitle: "Naudinga renkantis ir prižiūrint",
+      guidesTitle: "Kaip išsirinkti ir prižiūrėti antkapį",
       guidesLead: "Aiškūs atsakymai apie granitą, kompoziciją, priežiūrą ir tai, nuo ko priklauso projekto apimtis."
     }
   },
@@ -91,7 +94,7 @@ export const ui = {
       servicesLead: "From an individual monument and inscription to the complete structure, granite covering and renovation. Every service is planned as part of one coherent composition.",
       worksTitle: "Headstone and grave-setting projects",
       worksLead: "Real completed projects make it easier to compare proportions, granite colours, covering methods and levels of decoration.",
-      guidesTitle: "Useful guidance for choosing and care",
+      guidesTitle: "Choosing and caring for a granite memorial",
       guidesLead: "Clear answers about granite, composition, maintenance and the factors that determine the scope of a project."
     }
   },
@@ -138,7 +141,7 @@ export const ui = {
       servicesLead: "От отдельного памятника и надписи до полной конструкции, гранитного покрытия и обновления. Каждая услуга планируется как часть единой композиции.",
       worksTitle: "Проекты надгробий и оформления могил",
       worksLead: "Реальные выполненные проекты помогают сравнить пропорции, цвета гранита, способы покрытия и степень декоративности.",
-      guidesTitle: "Полезное о выборе и уходе",
+      guidesTitle: "Как выбрать памятник и ухаживать за гранитом",
       guidesLead: "Понятные ответы о граните, композиции, уходе и факторах, определяющих объем проекта."
     }
   },
@@ -185,7 +188,7 @@ export const ui = {
       servicesLead: "Od indywidualnego pomnika i napisu po pełną konstrukcję, przykrycie granitem i renowację. Każda usługa jest planowana jako część jednej kompozycji.",
       worksTitle: "Realizacje nagrobków i aranżacji grobów",
       worksLead: "Prawdziwe realizacje ułatwiają porównanie proporcji, kolorów granitu, sposobów przykrycia i poziomu dekoracyjności.",
-      guidesTitle: "Pomoc przy wyborze i pielęgnacji",
+      guidesTitle: "Wybór i pielęgnacja nagrobka",
       guidesLead: "Jasne odpowiedzi o granicie, kompozycji, pielęgnacji i czynnikach wpływających na zakres projektu."
     }
   }
@@ -893,8 +896,8 @@ export const projectDetails = {
   lt: [
     {
       slug: "poliruoto-rudo-ir-juodo-granito-kapaviete",
-      overview: "Šioje kapavietėje didelis rausvai rudo granito plotas įrėmintas tamsiu granitu. Žema įrašo plokštė palieka pagrindinį dėmesį horizontaliai kompozicijai ir natūraliam akmens raštui.",
-      features: ["Rausvai rudo ir juodo granito kontrastas", "Pilnas paviršiaus dengimas didelėmis plokštėmis", "Žema, į horizontalią ašį integruota įrašo plokštė"],
+      overview: "Rausvos gyslos išryškėja poliruotose granito plokštėse. Kairėje stovi tamsus paminklas su kryžiumi, o šalia jo palikta vietos gėlėms ir žvakėms.",
+      features: ["Rausvai rudo ir juodo granito kontrastas", "Pilnas paviršiaus dengimas didelėmis plokštėmis", "Tamsus paminklas su nelygiu akmens kraštu"],
       consider: "Ši kryptis tinka, kai norima vientiso, mažiau priežiūros reikalaujančio paviršiaus. Planuojant svarbu tiksliai išdėstyti plokščių siūles, vandens nubėgimą ir saugią prieigą.",
       serviceIndex: 3
     },
@@ -941,8 +944,8 @@ export const projectDetails = {
       serviceIndex: 0,
       extra: {
         file: "granito-kapaviete-juoda-raudona-plokste.webp",
-        width: 1456,
-        height: 970,
+        width: 1448,
+        height: 1086,
         type: "Žema kompozicija",
         title: "Juodas granitas su rausvu centru",
         text: "Vientisa horizontali kompozicija su pasvirusia įrašo plokšte ir ramia atvira zona.",
@@ -951,33 +954,38 @@ export const projectDetails = {
     }
   ],
   en: [
-    { slug: "polished-brown-and-black-granite-setting", overview: "A broad field of warm brown granite is framed by darker stone. A low inscription slab keeps the composition horizontal and allows the natural pattern to remain prominent.", features: ["Warm brown and black granite contrast", "Full surface covering with large slabs", "A low inscription slab integrated into the horizontal axis"], consider: "This direction suits a coherent setting with less routine care. Joints, drainage and safe access need to be planned precisely.", serviceIndex: 3 },
+    { slug: "polished-brown-and-black-granite-setting", overview: "Pink veins run across the polished brown granite slabs. A dark headstone with a cross stands to the left, leaving space beside it for flowers and candles.", features: ["Warm brown and black granite contrast", "Full surface covering with large slabs", "A dark headstone with a rough stone edge"], consider: "This direction suits a coherent setting with less routine care. Joints, drainage and safe access need to be planned precisely.", serviceIndex: 3 },
     { slug: "black-granite-monument-with-botanical-motif", overview: "An upright black granite memorial is paired with a lighter sculptural botanical motif. Polished and textured areas add depth without introducing many materials.", features: ["Soft, asymmetric monument outline", "Light botanical motif within dark granite", "Clear separation of inscription and decoration"], consider: "An individual outline should be reviewed at real scale. Both relief and inscription need enough quiet surface to remain readable.", serviceIndex: 1 },
     { slug: "brown-granite-border-with-light-infill", overview: "A warm brown granite border defines the grave while a light mineral infill keeps the centre open. The three-part flame-shaped memorial repeats the warmer stone colour.", features: ["Granite border with light loose infill", "Separate polished area for flowers and candles", "Three-part memorial with an organic silhouette"], consider: "Infill makes a setting feel lighter but needs a precise edge and occasional renewal. A consistent material size simplifies care.", serviceIndex: 2 },
     { slug: "red-granite-monument-with-portraits", overview: "Warm red granite is used for the horizontal slabs and an asymmetric upright monument. Three portraits and a cross occupy one clear vertical field.", features: ["Consistent red-granite colour direction", "Three oval portraits in one arrangement", "Dark longitudinal band creating a clear axis"], consider: "Several portraits and longer text require a precise layout with an obvious hierarchy and generous spacing.", serviceIndex: 4 },
     { slug: "double-grave-setting-with-stone-flower", overview: "A dark central strip and a large stylised stone flower organise this double-grave composition. Warm side slabs and the monument maintain one material direction.", features: ["Symmetrical double-grave structure", "Black central axis with stone flower motif", "Wide low monument with a clear inscription"], consider: "A large central motif becomes the primary accent, so surrounding details should remain restrained and practical around everyday flowers and candles.", serviceIndex: 0 },
     { slug: "black-granite-setting-with-grey-accent", overview: "Large black granite planes are divided by a single pale-grey strip that continues into the memorial. This line joins the horizontal and vertical parts.", features: ["Black slabs with one grey axis", "Two-part memorial with a central light element", "Minimal colour and ornament"], consider: "Minimal compositions reveal small proportional and installation errors. Strip width, centre line and slab joints need to be aligned from the start.", serviceIndex: 0 },
-    { slug: "black-and-brown-granite-setting-with-low-slab", overview: "A dark frame and two black side planes surround a long warm-brown centre. An inclined low inscription slab replaces a tall monument.", features: ["Low composition with a strong horizontal direction", "Warm-brown centre between black granite planes", "Defined open area for flowers or planting"], consider: "The angle and letter size of a low slab must remain readable from a natural standing distance. The open area also needs a clear edge and care plan.", serviceIndex: 0, extra: { file: "granito-kapaviete-juoda-raudona-plokste.webp", width: 1456, height: 970, type: "Low composition", title: "Black granite with a warm centre", text: "A horizontal granite composition with an inclined inscription slab and a calm open area.", alt: "Black and warm-brown granite grave setting with a low inclined inscription slab" } }
+    { slug: "black-and-brown-granite-setting-with-low-slab", overview: "A dark frame and two black side planes surround a long warm-brown centre. An inclined low inscription slab replaces a tall monument.", features: ["Low composition with a strong horizontal direction", "Warm-brown centre between black granite planes", "Defined open area for flowers or planting"], consider: "The angle and letter size of a low slab must remain readable from a natural standing distance. The open area also needs a clear edge and care plan.", serviceIndex: 0, extra: { file: "granito-kapaviete-juoda-raudona-plokste.webp", width: 1448, height: 1086, type: "Low composition", title: "Black granite with a warm centre", text: "A horizontal granite composition with an inclined inscription slab and a calm open area.", alt: "Black and warm-brown granite grave setting with a low inclined inscription slab" } }
   ],
   ru: [
-    { slug: "polirovannyi-korichnevyi-i-chernyi-granit", overview: "Большое поле теплого коричневого гранита обрамлено темным камнем. Низкая плита с надписью сохраняет горизонтальное направление и открывает природный рисунок.", features: ["Контраст коричневого и черного гранита", "Полное покрытие крупными плитами", "Низкая плита с надписью в общей горизонтали"], consider: "Такое решение подходит для цельной композиции с меньшим объемом ухода. Важно точно спланировать швы, водоотвод и подход.", serviceIndex: 3 },
+    { slug: "polirovannyi-korichnevyi-i-chernyi-granit", overview: "На полированных коричневых плитах видны розовые прожилки гранита. Слева стоит тёмный памятник с крестом, рядом оставлено место для цветов и свечей.", features: ["Контраст коричневого и черного гранита", "Полное покрытие крупными плитами", "Тёмный памятник с рельефным краем"], consider: "Такое решение подходит для цельной композиции с меньшим объемом ухода. Важно точно спланировать швы, водоотвод и подход.", serviceIndex: 3 },
     { slug: "chernyi-pamyatnik-s-rastitelnym-motivom", overview: "Вертикальный памятник из черного гранита дополнен светлым скульптурным растительным мотивом. Полированные и фактурные зоны создают глубину без множества материалов.", features: ["Мягкий асимметричный контур", "Светлый растительный мотив в темном граните", "Четкое разделение надписи и декора"], consider: "Индивидуальный силуэт следует оценивать в реальном масштабе. Рельефу и надписи нужно достаточно спокойного пространства.", serviceIndex: 1 },
     { slug: "korichnevaya-granitnaya-rama-s-napolneniem", overview: "Теплая гранитная рама формирует периметр, а светлое минеральное наполнение оставляет центр открытым. Трехчастный памятник повторяет цвет камня.", features: ["Гранитная рама со светлым наполнением", "Отдельная полированная зона для цветов и свечей", "Трехчастный памятник органичной формы"], consider: "Наполнение визуально облегчает место, но нуждается в четкой границе и периодическом обновлении.", serviceIndex: 2 },
     { slug: "krasnyi-granitnyi-pamyatnik-s-portretami", overview: "Теплый красный гранит использован для горизонтальных плит и высокой асимметричной стелы. Три портрета и крест расположены в одной вертикальной зоне.", features: ["Единое направление красного гранита", "Три овальных портрета", "Темная продольная полоса как композиционная ось"], consider: "Несколько портретов и длинный текст требуют точного макета, ясной иерархии и достаточных интервалов.", serviceIndex: 4 },
     { slug: "dvoinaya-mogila-s-kamennym-cvetkom", overview: "Темная центральная полоса и крупный стилизованный цветок организуют двойную композицию. Теплые боковые плиты и памятник сохраняют единое материалное направление.", features: ["Симметричная структура двойной могилы", "Черная центральная ось с каменным цветком", "Широкий низкий памятник с читаемой надписью"], consider: "Крупный центральный мотив становится главным акцентом, поэтому остальные детали должны оставаться сдержанными.", serviceIndex: 0 },
     { slug: "chernyi-granit-s-serym-akcentom", overview: "Большие черные плоскости разделены одной светло-серой полосой, продолжающейся в памятнике. Она связывает горизонтальную и вертикальную части.", features: ["Черные плиты с одной серой осью", "Двухчастный памятник со светлым центром", "Минимум цвета и декора"], consider: "Минимализм особенно показывает ошибки пропорций и монтажа. Ширина полосы, центральная ось и швы должны совпадать.", serviceIndex: 0 },
-    { slug: "chernyi-i-korichnevyi-granit-s-nizkoi-plitoi", overview: "Темная рама и две черные боковые плоскости окружают длинный теплый центр. Вместо высокой стелы используется наклонная низкая плита.", features: ["Низкое решение с горизонтальным направлением", "Теплый центр между черными плоскостями", "Открытая зона для цветов или растений"], consider: "Угол плиты и размер букв должны обеспечивать чтение с естественного расстояния. Открытой зоне нужна четкая граница и план ухода.", serviceIndex: 0, extra: { file: "granito-kapaviete-juoda-raudona-plokste.webp", width: 1456, height: 970, type: "Низкая композиция", title: "Черный гранит с теплым центром", text: "Горизонтальная композиция с наклонной плитой и спокойной открытой зоной.", alt: "Могила из черного и коричневого гранита с низкой наклонной плитой" } }
+    { slug: "chernyi-i-korichnevyi-granit-s-nizkoi-plitoi", overview: "Темная рама и две черные боковые плоскости окружают длинный теплый центр. Вместо высокой стелы используется наклонная низкая плита.", features: ["Низкое решение с горизонтальным направлением", "Теплый центр между черными плоскостями", "Открытая зона для цветов или растений"], consider: "Угол плиты и размер букв должны обеспечивать чтение с естественного расстояния. Открытой зоне нужна четкая граница и план ухода.", serviceIndex: 0, extra: { file: "granito-kapaviete-juoda-raudona-plokste.webp", width: 1448, height: 1086, type: "Низкая композиция", title: "Черный гранит с теплым центром", text: "Горизонтальная композиция с наклонной плитой и спокойной открытой зоной.", alt: "Могила из черного и коричневого гранита с низкой наклонной плитой" } }
   ],
   pl: [
-    { slug: "polerowany-brazowy-i-czarny-granit", overview: "Duże pole ciepłego brązowego granitu zostało obramowane ciemnym kamieniem. Niska płyta napisowa utrzymuje poziomy charakter i eksponuje naturalny rysunek.", features: ["Kontrast brązowego i czarnego granitu", "Pełne przykrycie dużymi płytami", "Niska płyta napisowa w osi poziomej"], consider: "Kierunek sprawdza się przy spójnej aranżacji o mniejszej potrzebie pielęgnacji. Trzeba dokładnie zaplanować spoiny, odpływ wody i dojście.", serviceIndex: 3 },
+    { slug: "polerowany-brazowy-i-czarny-granit", overview: "Na polerowanych płytach z brązowego granitu widać różowe żyłki. Z lewej strony stoi ciemna tablica z krzyżem, a obok niej jest miejsce na kwiaty i znicze.", features: ["Kontrast brązowego i czarnego granitu", "Pełne przykrycie dużymi płytami", "Ciemna tablica o surowej krawędzi"], consider: "Kierunek sprawdza się przy spójnej aranżacji o mniejszej potrzebie pielęgnacji. Trzeba dokładnie zaplanować spoiny, odpływ wody i dojście.", serviceIndex: 3 },
     { slug: "czarny-pomnik-z-motywem-roslinnym", overview: "Pionowy pomnik z czarnego granitu uzupełnia jaśniejszy rzeźbiarski motyw roślinny. Powierzchnie polerowane i fakturowane tworzą głębię bez wielu materiałów.", features: ["Miękki asymetryczny zarys", "Jasny motyw roślinny w ciemnym granicie", "Wyraźne rozdzielenie napisu i dekoru"], consider: "Indywidualny kontur należy oceniać w prawdziwej skali. Relief i napis potrzebują spokojnego pola, aby pozostać czytelne.", serviceIndex: 1 },
     { slug: "brazowa-rama-granitowa-z-wypelnieniem", overview: "Ciepła rama granitowa wyznacza obwód, a jasne wypełnienie mineralne pozostawia środek otwarty. Trzyczęściowy pomnik powtarza kolor kamienia.", features: ["Granitowa rama z jasnym wypełnieniem", "Oddzielna polerowana strefa na kwiaty i znicze", "Trzyczęściowy pomnik o organicznej sylwetce"], consider: "Wypełnienie wizualnie odciąża grób, ale wymaga wyraźnej granicy i okresowego odświeżania.", serviceIndex: 2 },
     { slug: "czerwony-pomnik-granitowy-z-portretami", overview: "Ciepły czerwony granit wykorzystano na płytach poziomych i wysokiej asymetrycznej steli. Trzy portrety oraz krzyż zajmują jedną pionową strefę.", features: ["Spójny kierunek czerwonego granitu", "Trzy owalne portrety", "Ciemny pas podkreślający oś kompozycji"], consider: "Kilka portretów i dłuższy tekst wymagają bardzo dokładnego układu, jasnej hierarchii i odpowiednich odstępów.", serviceIndex: 4 },
     { slug: "podwojny-grob-z-kamiennym-kwiatem", overview: "Ciemny pas centralny i duży stylizowany kwiat porządkują podwójną aranżację. Ciepłe płyty boczne i pomnik zachowują jeden kierunek materiałowy.", features: ["Symetryczna struktura podwójnego grobu", "Czarna oś centralna z motywem kamiennego kwiatu", "Szeroki niski pomnik z czytelnym napisem"], consider: "Duży motyw centralny staje się głównym akcentem, dlatego pozostałe detale powinny pozostać powściągliwe.", serviceIndex: 0 },
     { slug: "czarny-granit-z-szarym-akcentem", overview: "Duże czarne płaszczyzny dzieli jeden jasnoszary pas przechodzący w pomnik. Linia łączy część poziomą i pionową.", features: ["Czarne płyty z jedną szarą osią", "Dwuczęściowy pomnik z jasnym środkiem", "Minimalna liczba kolorów i dekoru"], consider: "Minimalizm szczególnie ujawnia błędy proporcji i montażu. Szerokość pasa, oś oraz spoiny trzeba skoordynować od początku.", serviceIndex: 0 },
-    { slug: "czarny-i-brazowy-granit-z-niska-plyta", overview: "Ciemna rama i dwie czarne płaszczyzny boczne otaczają długi ciepły środek. Wysoki pomnik zastępuje pochylona niska płyta.", features: ["Niska kompozycja o kierunku poziomym", "Ciepły środek między czarnymi płaszczyznami", "Otwarta strefa na kwiaty lub rośliny"], consider: "Kąt płyty i rozmiar liter muszą zapewniać czytelność z naturalnej odległości. Otwarta strefa potrzebuje wyraźnej granicy i planu pielęgnacji.", serviceIndex: 0, extra: { file: "granito-kapaviete-juoda-raudona-plokste.webp", width: 1456, height: 970, type: "Niska kompozycja", title: "Czarny granit z ciepłym środkiem", text: "Pozioma kompozycja z pochyloną płytą napisową i spokojną otwartą strefą.", alt: "Grób z czarnego i brązowego granitu z niską pochyloną płytą" } }
+    { slug: "czarny-i-brazowy-granit-z-niska-plyta", overview: "Ciemna rama i dwie czarne płaszczyzny boczne otaczają długi ciepły środek. Wysoki pomnik zastępuje pochylona niska płyta.", features: ["Niska kompozycja o kierunku poziomym", "Ciepły środek między czarnymi płaszczyznami", "Otwarta strefa na kwiaty lub rośliny"], consider: "Kąt płyty i rozmiar liter muszą zapewniać czytelność z naturalnej odległości. Otwarta strefa potrzebuje wyraźnej granicy i planu pielęgnacji.", serviceIndex: 0, extra: { file: "granito-kapaviete-juoda-raudona-plokste.webp", width: 1448, height: 1086, type: "Niska kompozycja", title: "Czarny granit z ciepłym środkiem", text: "Pozioma kompozycja z pochyloną płytą napisową i spokojną otwartą strefą.", alt: "Grób z czarnego i brązowego granitu z niską pochyloną płytą" } }
   ]
 };
+
+for (const lang of Object.keys(ui)) {
+  projectDetails[lang].push(...portfolioAdditions(lang));
+  guides[lang].push(coverGuide(lang));
+}
 
 export const trustPages = {
   lt: {

@@ -4,28 +4,28 @@
   const privacyPath = document.body.dataset.privacyPath || "/privatumo-politika/";
   const consentCopy = {
     lt: {
-      text: "Naudojame analitiką, kad suprastume, kurie puslapiai yra naudingi. Galite sutikti arba tęsti be analitikos.",
+      text: "Ar galime naudoti „Google Analytics“ lankomumui matuoti?",
       accept: "Sutinku",
       reject: "Be analitikos",
       privacy: "Privatumo informacija",
       label: "Analitikos pasirinkimas"
     },
     en: {
-      text: "We use analytics to understand which pages are useful. You can accept or continue without analytics.",
+      text: "May we use Google Analytics to measure site traffic?",
       accept: "Accept",
       reject: "Without analytics",
       privacy: "Privacy information",
       label: "Analytics choice"
     },
     ru: {
-      text: "Мы используем аналитику, чтобы понимать, какие страницы полезны. Можно согласиться или продолжить без аналитики.",
+      text: "Можно использовать Google Analytics для анализа посещаемости?",
       accept: "Согласен",
       reject: "Без аналитики",
       privacy: "Конфиденциальность",
       label: "Выбор аналитики"
     },
     pl: {
-      text: "Używamy analityki, aby sprawdzać, które strony są przydatne. Możesz zaakceptować lub kontynuować bez analityki.",
+      text: "Czy możemy używać Google Analytics do pomiaru ruchu na stronie?",
       accept: "Akceptuję",
       reject: "Bez analityki",
       privacy: "Informacje o prywatności",
@@ -33,18 +33,22 @@
     }
   };
 
-  function updateConsent(value) {
-    if (typeof window.gtag !== "function") {
-      return;
-    }
-
-    const granted = value === "granted" ? "granted" : "denied";
-    window.gtag("consent", "update", {
-      analytics_storage: granted,
-      ad_storage: granted,
-      ad_user_data: granted,
-      ad_personalization: granted
+  function loadAnalytics() {
+    const measurementId = "G-GWQ008PKQL";
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
     });
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, { anonymize_ip: true });
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    document.head.appendChild(tag);
   }
 
   function readConsent() {
@@ -64,9 +68,9 @@
   }
 
   const savedConsent = readConsent();
-  if (savedConsent === "granted" || savedConsent === "denied") {
-    updateConsent(savedConsent);
-  } else {
+  if (savedConsent === "granted") {
+    loadAnalytics();
+  } else if (savedConsent !== "denied") {
     const copy = consentCopy[language] || consentCopy.lt;
     const banner = document.createElement("aside");
     banner.className = "consent-banner";
@@ -76,13 +80,13 @@
         <button type="button" data-consent="denied">${copy.reject}</button>
         <button type="button" class="consent-banner__accept" data-consent="granted">${copy.accept}</button>
       </div>`;
-    document.body.appendChild(banner);
+    document.querySelector("main > :first-child").after(banner);
 
     banner.querySelectorAll("[data-consent]").forEach((button) => {
       button.addEventListener("click", () => {
         const value = button.dataset.consent;
         storeConsent(value);
-        updateConsent(value);
+        if (value === "granted") loadAnalytics();
         banner.remove();
       });
     });
@@ -114,6 +118,8 @@
       if (typeof window.gtag === "function") {
         window.gtag("event", "contact_click", {
           event_category: "lead",
+          contact_method: link.protocol === "mailto:" ? "email" : "phone",
+          page_language: language,
           event_label: link.dataset.contact || "phone",
           transport_type: "beacon"
         });

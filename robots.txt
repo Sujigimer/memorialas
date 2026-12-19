@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://memorialas.lt/sitemap.xml
+Sitemap: https://www.memorialas.lt/sitemap.xml

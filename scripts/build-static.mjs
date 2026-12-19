@@ -9,12 +9,11 @@ import {
   getHomeResources,
   getHomeServicePath
 } from "./build-content-pages.mjs";
-import { ui } from "./seo-content.mjs";
+import { phonePretty, ui } from "./seo-content.mjs";
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const siteUrl = "https://memorialas.lt";
-const phoneRaw = "+37061404368";
-const phonePretty = "+370 614 04368";
+const phoneRaw = phonePretty.replaceAll(" ", "");
 const email = "info@memorialas.lt";
 const assetVersion = "20260715-1";
 const heroImage = "granito-kapaviete-juoda-raudona-plokste.webp";

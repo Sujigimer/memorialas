@@ -1,3 +1,5 @@
+export const phonePretty = "+370 628 33583";
+
 export const ui = {
   lt: {
     paths: {
@@ -993,7 +995,7 @@ export const trustPages = {
     contact: {
       title: "Kontaktai",
       metaTitle: "Kontaktai | Memorialas",
-      description: "Susisiekite su Memorialas dėl antkapio, paminklo, kapavietės įrengimo, granito plokščių ar graviravimo. Telefonas +370 614 04368, el. paštas info@memorialas.lt.",
+      description: `Susisiekite su Memorialas dėl antkapio, paminklo, kapavietės įrengimo, granito plokščių ar graviravimo. Telefonas ${phonePretty}, el. paštas info@memorialas.lt.`,
       lead: "Pradėkime nuo trumpo, aiškaus pokalbio. Papasakokite, ar planuojama nauja kapavietė, atnaujinimas, paminklas, dengimas granitu ar užrašų darbai.",
       sections: [
         { title: "Ką atsiųsti", paragraphs: ["Naudingiausia kapavietės nuotrauka iš kelių kampų, apytiksliai matmenys ir kapinių vieta. Galite pridėti vieną ar du patinkančius darbų pavyzdžius ir parašyti, kiek priežiūros norite skirti ateityje."] },
@@ -1028,7 +1030,7 @@ export const trustPages = {
     contact: {
       title: "Contact",
       metaTitle: "Contact Memorialas",
-      description: "Contact Memorialas about a headstone, memorial, complete grave setting, granite slabs or engraving. Call +370 614 04368 or email info@memorialas.lt.",
+      description: `Contact Memorialas about a headstone, memorial, complete grave setting, granite slabs or engraving. Call ${phonePretty} or email info@memorialas.lt.`,
       lead: "Begin with a short, clear conversation. Tell us whether you are considering a new grave setting, renovation, monument, granite covering or inscription work.",
       sections: [
         { title: "What to send", paragraphs: ["The most useful starting point is a set of photographs, approximate measurements and the cemetery location. You may also include one or two relevant examples and explain the desired level of future care."] },
@@ -1063,7 +1065,7 @@ export const trustPages = {
     contact: {
       title: "Контакты",
       metaTitle: "Контакты | Memorialas",
-      description: "Свяжитесь с Memorialas по поводу надгробия, памятника, оформления могилы, гранитных плит или гравировки: +370 614 04368, info@memorialas.lt.",
+      description: `Свяжитесь с Memorialas по поводу надгробия, памятника, оформления могилы, гранитных плит или гравировки: ${phonePretty}, info@memorialas.lt.`,
       lead: "Начнем с короткого и понятного разговора. Расскажите, нужна ли новая композиция, обновление, памятник, покрытие гранитом или надписи.",
       sections: [
         { title: "Что прислать", paragraphs: ["Полезнее всего фотографии с нескольких сторон, примерные размеры и местонахождение кладбища. Можно добавить один-два подходящих примера и указать желаемый объем ухода."] },
@@ -1098,7 +1100,7 @@ export const trustPages = {
     contact: {
       title: "Kontakt",
       metaTitle: "Kontakt | Memorialas",
-      description: "Skontaktuj się z Memorialas w sprawie nagrobka, pomnika, aranżacji grobu, płyt granitowych lub grawerowania: +370 614 04368, info@memorialas.lt.",
+      description: `Skontaktuj się z Memorialas w sprawie nagrobka, pomnika, aranżacji grobu, płyt granitowych lub grawerowania: ${phonePretty}, info@memorialas.lt.`,
       lead: "Zacznijmy od krótkiej i konkretnej rozmowy. Napisz, czy planowana jest nowa aranżacja, renowacja, pomnik, przykrycie granitem czy napisy.",
       sections: [
         { title: "Co przesłać", paragraphs: ["Najbardziej pomocne są zdjęcia z kilku stron, przybliżone wymiary i lokalizacja cmentarza. Można dodać jeden lub dwa odpowiednie przykłady i oczekiwany poziom przyszłej pielęgnacji."] },

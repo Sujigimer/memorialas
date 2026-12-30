@@ -80,10 +80,9 @@ const content = {
     localBusinessDescription:
       "Granitinių antkapių, paminklų ir kapaviečių įrengimo darbai pagal individualų projektą.",
     offerCatalogName: "Memorialas paslaugos",
-    illustration: "DI iliustracija",
     images: {
-      heroAlt: "Paminklo su angelu ir gėlynu tarp medžių vizualizacija",
-      featureAlt: "Atverstos granito knygos vizualizacija",
+      heroAlt: "Paminklas su angelu ir gėlynu tarp medžių",
+      featureAlt: "Atverstos knygos formos granito paminklas",
       contactAlt: "Juodo granito kapavietė su moderniu paminklu"
     },
     works: [
@@ -245,10 +244,9 @@ const content = {
     localBusinessDescription:
       "Granite headstones, memorial monuments and complete grave setting installation based on an individual project.",
     offerCatalogName: "Memorialas services",
-    illustration: "AI illustration",
     images: {
-      heroAlt: "Illustration of an angel memorial and flower beds among trees",
-      featureAlt: "Illustration of an open book carved in granite",
+      heroAlt: "Angel memorial and flower beds among trees",
+      featureAlt: "Granite memorial shaped like an open book",
       contactAlt: "Black granite grave setting with a modern monument"
     },
     works: [
@@ -398,10 +396,9 @@ const content = {
     localBusinessDescription:
       "Изготовление гранитных надгробий, памятников и комплексное оформление могил по индивидуальному проекту.",
     offerCatalogName: "Услуги Memorialas",
-    illustration: "ИИ-иллюстрация",
     images: {
-      heroAlt: "Визуализация памятника с ангелом и цветником среди деревьев",
-      featureAlt: "Визуализация раскрытой книги из гранита",
+      heroAlt: "Памятник с ангелом и цветником среди деревьев",
+      featureAlt: "Гранитный памятник в форме раскрытой книги",
       contactAlt: "Черное гранитное оформление могилы с современным памятником"
     },
     works: [
@@ -551,10 +548,9 @@ const content = {
     localBusinessDescription:
       "Granitowe nagrobki, pomniki i kompletne aranżacje grobów według indywidualnego projektu.",
     offerCatalogName: "Usługi Memorialas",
-    illustration: "Wizualizacja AI",
     images: {
-      heroAlt: "Wizualizacja pomnika z aniołem i kwietnikiem wśród drzew",
-      featureAlt: "Wizualizacja otwartej księgi z granitu",
+      heroAlt: "Pomnik z aniołem i kwietnikiem wśród drzew",
+      featureAlt: "Granitowy pomnik w kształcie otwartej księgi",
       contactAlt: "Czarna granitowa aranżacja grobu z nowoczesnym pomnikiem"
     },
     works: [
@@ -832,7 +828,7 @@ function renderPage(lang) {
             <a class="button button--ghost" href="#works">${escapeHtml(copy.worksCta)}</a>
           </div>
         </div>
-        <a class="image-credit" href="${getProjectPath(routes, lang, 7)}">${copy.illustration} · <span>${ui[lang].viewProject}</span></a>
+        <a class="image-credit" href="${getProjectPath(routes, lang, 7)}"><span>${ui[lang].viewProject}</span></a>
       </section>
 
       <section class="section section--catalog" id="works" aria-labelledby="works-title">
@@ -887,7 +883,7 @@ function renderPage(lang) {
       <section class="feature-band" aria-labelledby="choice-title">
         <div class="feature-band__image" data-reveal>
           ${photoTag({ file: featureImage, width: 1536, height: 1024, alt: copy.images.featureAlt }, "(max-width: 1080px) 100vw, 55vw")}
-          <a class="image-credit" href="${getProjectPath(routes, lang, 9)}">${copy.illustration} · <span>${ui[lang].viewProject}</span></a>
+          <a class="image-credit" href="${getProjectPath(routes, lang, 9)}"><span>${ui[lang].viewProject}</span></a>
         </div>
         <div class="feature-band__copy" data-reveal>
           <p class="eyebrow">${escapeHtml(copy.choiceEyebrow)}</p>

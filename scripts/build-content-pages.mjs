@@ -7,7 +7,7 @@ const languages = ["lt", "en", "ru", "pl"];
 const publishedDate = "2026-07-14T10:56:20+03:00";
 const portfolioRevision = "2026-12-19T17:08:30+02:00";
 const guideRevision = "2026-12-30T12:13:22+02:00";
-export const assetVersion = "20261230-1";
+export const assetVersion = "20261230-2";
 export const portfolioOrder = [7, 9, 5, 8, 11, 0, 10, 1, 6, 3, 2, 4];
 const projectsByService = [[9, 6, 8], [11, 10, 1], [7, 2, 11], [8, 0, 5], [3, 1, 4]];
 const guideByService = [1, 0, 3, 4, 1];
@@ -301,6 +301,27 @@ function pageHead({ siteUrl, routes, lang, paths, page, work, kind, schema }) {
   </head>`;
 }
 
+// Lucide mail and phone, bundled inline for the mobile header (assets/icons/lucide-LICENSE.txt).
+export function headerContacts(lang, phoneRaw, phonePretty, email) {
+  const mailLabel = escapeHtml(`${ui[lang].email}: ${email}`);
+  const callLabel = escapeHtml(`${ui[lang].call}: ${phonePretty}`);
+  return `<div class="header-contacts">
+        <a class="header-email" href="mailto:${email}" data-contact="header-email" aria-label="${mailLabel}" title="${mailLabel}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+          </svg>
+          <span>${email}</span>
+        </a>
+        <a class="header-call" href="tel:${phoneRaw}" data-contact="header" aria-label="${callLabel}" title="${callLabel}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+          </svg>
+          <span>${phonePretty}</span>
+        </a>
+      </div>`;
+}
+
 function siteHeader(routes, lang, paths, phoneRaw, phonePretty, email) {
   const links = getHomeLinkSet(routes, lang);
   return `<header class="site-header">
@@ -315,10 +336,7 @@ function siteHeader(routes, lang, paths, phoneRaw, phonePretty, email) {
         <a href="${links.about}">${escapeHtml(ui[lang].nav.about)}</a>
       </nav>
       ${languageSwitcher(routes, lang, paths)}
-      <div class="header-contacts">
-        <a class="header-email" href="mailto:${email}" data-contact="header-email">${email}</a>
-        <a class="header-call" href="tel:${phoneRaw}" data-contact="header">${phonePretty}</a>
-      </div>
+      ${headerContacts(lang, phoneRaw, phonePretty, email)}
     </header>`;
 }
 

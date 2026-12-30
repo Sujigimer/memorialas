@@ -5,6 +5,7 @@ import {
   buildContentPages,
   getExtraHomeService,
   getHomeLinkSet,
+  headerContacts,
   assetVersion,
   getProjectPath,
   getGuidePath,
@@ -810,10 +811,7 @@ function renderPage(lang) {
         <a href="${homeLinks.about}">${escapeHtml(ui[lang].nav.about)}</a>
       </nav>
       ${languageSwitcher(lang, copy)}
-      <div class="header-contacts">
-        <a class="header-email" href="mailto:${email}" data-contact="header-email">${email}</a>
-        <a class="header-call" href="tel:${phoneRaw}" data-contact="header">${phonePretty}</a>
-      </div>
+      ${headerContacts(lang, phoneRaw, phonePretty, email)}
     </header>
 
     <main id="top">

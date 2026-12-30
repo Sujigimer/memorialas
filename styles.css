@@ -191,8 +191,6 @@ button {
 }
 
 .nav a,
-.header-email,
-.header-call,
 .site-footer a {
   transition: color 180ms ease, border-color 180ms ease;
 }
@@ -211,6 +209,10 @@ button {
   justify-content: flex-end;
   gap: 6px 18px;
   min-width: 0;
+}
+
+.header-contacts svg {
+  display: none;
 }
 
 .header-email,
@@ -1397,11 +1399,6 @@ details p {
     font-size: 22px;
   }
 
-  .header-email,
-  .header-call {
-    font-size: 14px;
-  }
-
   .nav {
     gap: 18px;
     font-size: 13px;
@@ -1600,13 +1597,13 @@ details p {
 
 @media (max-width: 800px) {
   html {
-    scroll-padding-top: 148px;
+    scroll-padding-top: 110px;
   }
 
   .site-header {
-    grid-template-columns: 1fr auto;
-    column-gap: 10px;
-    row-gap: 10px;
+    grid-template-columns: minmax(0, 1fr) 36px 84px;
+    gap: 5px 12px;
+    padding-block: 10px 6px;
   }
 
   .brand {
@@ -1622,15 +1619,23 @@ details p {
   }
 
   .nav {
-    grid-column: 1 / -1;
+    grid-column: 1 / 3;
     grid-row: 2;
     flex-wrap: wrap;
-    row-gap: 6px;
-    overflow-x: visible;
+    justify-content: space-between;
+    max-width: 390px;
+    gap: 0 8px;
+  }
+
+  .nav a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    white-space: nowrap;
   }
 
   .language-switcher {
-    grid-column: 2;
+    grid-column: 2 / -1;
     grid-row: 1;
     justify-self: end;
   }
@@ -1642,9 +1647,49 @@ details p {
   }
 
   .header-contacts {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    justify-content: space-between;
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-right: -4px;
+  }
+
+  .header-contacts a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 4px solid transparent;
+    border-radius: 50%;
+    background-clip: padding-box;
+  }
+
+  .header-email {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .header-call {
+    color: var(--paper-strong);
+    background-color: var(--ink);
+  }
+
+  .header-contacts a:is(:hover, :active, :focus-visible) {
+    color: var(--paper-strong);
+    background-color: var(--moss);
+    box-shadow: none;
+  }
+
+  .header-contacts span {
+    display: none;
+  }
+
+  .header-contacts svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
   }
 }
 
@@ -1665,20 +1710,6 @@ details p {
     gap: 7px;
   }
 
-  .nav {
-    gap: 6px 12px;
-    justify-content: space-between;
-  }
-
-  .header-contacts {
-    gap: 6px;
-  }
-
-  .header-email,
-  .header-call {
-    font-size: 13px;
-  }
-
   .article-cta .button {
     width: 100%;
   }
@@ -1687,6 +1718,7 @@ details p {
 @media (max-width: 365px) {
   .site-header {
     padding-inline: 12px;
+    column-gap: 8px;
   }
 
   .brand__mark {
@@ -1699,6 +1731,7 @@ details p {
 
   .nav {
     font-size: 12px;
+    column-gap: 5px;
   }
 
   .page-hero h1,
@@ -1709,6 +1742,12 @@ details p {
   .hero__actions .button {
     padding-inline: 12px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 335px) {
+  .site-header {
+    padding-inline: 8px;
   }
 }
 

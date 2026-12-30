@@ -53,7 +53,7 @@ export function coverGuide(lang) {
   }[lang];
   const [full, bed, gravel, list] = page.sections;
   return {
-    ...page, image: 8, metaTitle: page.title + " | Memorialas", published: "2026-12-19",
+    ...page, image: 8, metaTitle: page.title + " | Memorialas", published: "2026-12-19T17:03:00+02:00",
     sections: [
       { title: full[0], paragraphs: full.slice(1), project: 5 },
       { title: bed[0], paragraphs: [bed[1]], photo: photo("kampinis-gelynas", bed[2]), project: 8 },

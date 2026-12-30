@@ -182,7 +182,7 @@ export function portfolioAdditions(lang) {
     const { type, title, text, second, ...detail } = copy;
     const photo = (name, alt) => ({ file: name + ".webp", width: 800, height, alt });
     return {
-      ...detail, serviceIndex, published: "2026-12-19",
+      ...detail, serviceIndex, published: "2026-12-19T17:03:00+02:00",
       extra: { ...photo(photos[0], text), type, title, text },
       secondPhoto: photo(photos[1], second)
     };

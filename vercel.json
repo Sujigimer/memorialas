@@ -1,6 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/about/", "destination": "/apie-mus/", "permanent": true },
+    { "source": "/contacts/", "destination": "/kontaktai/", "permanent": true },
+    { "source": "/privacy-policy/", "destination": "/privatumo-politika/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

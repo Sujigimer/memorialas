@@ -35,7 +35,7 @@ export const ui = {
     servicesEyebrow: "Memorialas paslaugos",
     contactEyebrow: "Aptarkime ramiai",
     ctaTitle: "Turite kapavietės nuotrauką ar pirminę idėją?",
-    ctaText: "Atsiųskite nuotrauką ir kapinių vietą arba paskambinkite. Pirmiausia išsiaiškinsime sprendimo kryptį, medžiagas ir praktinius poreikius.",
+    ctaText: "Atsiųskite kapavietės nuotrauką, kapinių pavadinimą ir nuorodą į patikusį darbą. Jei dar neturite matmenų, pradėkime nuo pokalbio.",
     startItems: [
       "Esamos kapavietės nuotrauka ir apytiksliai matmenys",
       "Kapinių vieta bei žinomi administracijos reikalavimai",
@@ -44,9 +44,9 @@ export const ui = {
     ],
     index: {
       servicesTitle: "Antkapiai, paminklai ir kapaviečių įrengimas",
-      servicesLead: "Nuo individualaus paminklo ir graviruoto užrašo iki visos kapavietės konstrukcijos, granito dangos bei atnaujinimo. Kiekviena paslauga planuojama kaip bendros kompozicijos dalis.",
-      worksTitle: "Paminklų, antkapių ir kapaviečių pavyzdžiai",
-      worksLead: "Tikri įgyvendintų kapaviečių pavyzdžiai padeda palyginti proporcijas, granito spalvas, dengimo būdus ir dekoratyvumo lygį.",
+      servicesLead: "Gaminame paminklus ir antkapius, graviruojame užrašus, įrengiame bei atnaujiname kapavietes. Galite kreiptis ir dėl vieno darbo, pavyzdžiui, papildomo įrašo.",
+      worksTitle: "Granito paminklai ir antkapiai: darbų katalogas",
+      worksLead: "Palyginkite juodo, pilko ir rausvo granito paminklus nuotraukose. Kiekviename pavyzdyje matysite, kaip dera akmens forma, užrašas ir kapavietės danga.",
       guidesTitle: "Kaip išsirinkti ir prižiūrėti antkapį",
       guidesLead: "Aiškūs atsakymai apie granitą, kompoziciją, priežiūrą ir tai, nuo ko priklauso projekto apimtis."
     }
@@ -201,7 +201,8 @@ export const services = {
       title: "Antkapių gamyba",
       metaTitle: "Antkapių gamyba iš granito | Memorialas",
       description: "Individuali granitinių antkapių gamyba vienvietėms, dvivietėms ir šeimos kapavietėms. Forma, plokštės, užrašai ir įrengimas derinami kaip viena visuma.",
-      lead: "Antkapį projektuojame kaip vientisą architektūrinę kompoziciją, kurioje forma, granito spalva, užrašas ir kasdienė priežiūra dera tarpusavyje.",
+      lead: "Gaminame granito antkapius vienviečiams ir šeimos kapams. Galima rinktis žemą plokštę su užrašu, palikti gėlyną arba uždengti visą kapavietę.",
+      example: { title: "Kada tinka žema plokštė?", paragraphs: ["Žemą plokštę patogu skaityti priėjus prie kapo. Prieš pasirenkant jos vietą verta pasižiūrėti nuo tako: ar užrašo neuždengs vaza, žvakės ir vasarą suaugusios gėlės? Šiame pavyzdyje plokštė su vardu šiek tiek pakelta virš rausvo granito."], project: 6 },
       intro: [
         "Sprendimas prasideda ne nuo katalogo numerio, o nuo konkrečios kapavietės. Vertiname jos matmenis, reljefą, šalia esančius paminklus, pageidaujamą nuotaiką ir tai, kiek priežiūros šeima galės skirti ateityje.",
         "Galima rinktis pilną dengimą granito plokštėmis, atviresnę kompoziciją su skalda ar augalais, klasikinį paminklą arba santūrią žemą plokštę. Svarbiausia, kad visi elementai būtų proporcingi ir aiškiai skaitomi."
@@ -218,16 +219,19 @@ export const services = {
     {
       slug: "paminklu-gamyba",
       title: "Paminklų gamyba",
-      metaTitle: "Granitinių paminklų gamyba | Memorialas",
-      description: "Granitinių paminklų projektavimas ir gamyba: klasikinės, modernios ir individualios formos, kryžiai, portretai, ornamentai bei ilgaamžiai užrašai.",
-      lead: "Paminklas turi būti atpažįstamas, skaitomas ir proporcingas kapavietei, o jo forma turi ramiai išlaikyti prasmę daugelį metų.",
+      metaTitle: "Paminklų gamyba iš granito pagal užsakymą | Memorialas",
+      description: "Gaminame granito paminklus pagal užsakymą. Kaip parinkti formą, numatyti vietos šeimos vardams ir suderinti užrašo maketą? Peržiūrėkite darbų pavyzdžius.",
+      lead: "Gaminame paminklus iš granito pagal individualų užsakymą. Kartu parinksime akmenį, suderinsime formą, užrašo maketą ir montavimą kapavietėje.",
       intro: [
-        "Projektuojant paminklą pirmiausia nustatoma pagrindinė silueto kryptis. Ji gali būti griežta ir geometrinė, minkštesnė bei organiška arba paremta klasikine stela ir kryžiaus kompozicija.",
-        "Granito raštas, briaunų apdirbimas, poliruotų ir matinių plotų santykis bei užrašo kontrastas vertinami kartu. Taip išvengiama situacijos, kai dekoras užgožia vardą arba paminklas atrodo per sunkus kapavietės masteliui."
+        "Pirmiausia aptarkime, kam skirtas paminklas. Vienam vardui gali pakakti siauros akmens plokštės. Jei greta norite įrašyti kelis vardus ir datas, palyginkime platesnį vientisą paminklą su dviejų dalių paminklu.",
+        "Atsiųskite kapavietės nuotrauką nuo tako ir nurodykite, ką norėtumėte išsaugoti. Jei lieka senieji borteliai ar plokštės, naujo paminklo plotį ir akmens atspalvį derinsime prie jų."
       ],
+      example: { title: "Kaip sutalpinti kelių žmonių vardus?", paragraphs: ["Šeimos paminklo maketą pradėkite nuo ilgiausios pavardės. Paprašykite parodyti du išdėstymus: vieną su bendra pavarde viršuje ir kitą su atskirais įrašais greta. Jei numatote dar vieną įrašą, makete jam palikite tiek pat vietos, kiek jau esančiam vardui ir datoms.", "Šiame juodo granito paminkle šviesi juosta atskiria dvi plokštumas. Tokia forma leidžia įrašus išdėstyti abipus juostos, nekeičiant raidžių dydžio."], project: 5 },
       scope: ["Vertikalios ir žemos memorialinės plokštės", "Geometrinės, natūralaus kontūro ir individualios formos", "Kryžiai, reljefai, portretai ir augaliniai motyvai", "Raidžių, simbolių ir akmens faktūros derinimas"],
-      decisions: ["Paminklo aukštis ir santykis su kapaviete", "Vienos ar kelių dalių kompozicija", "Poliruotos ir matinės zonos", "Vardo, datų, epitafijos ir simbolių hierarchija"],
+      decisions: ["Kokio aukščio paminklas tiks šalia esamų kapų?", "Ar palikti vietos papildomam vardui ir datoms?", "Ar akmens raštas netrukdys perskaityti užrašo?", "Kur stovės žvakės ir vaza, kad neužstotų raidžių?"],
       faq: [
+        { q: "Nuo ko priklauso paminklo gamybos kaina?", a: "Svarbu akmens rūšis ir matmenys, iš kiek dalių gaminsime paminklą, kaip apdirbsime briaunas ir kokių užrašų reikės. Lygindami pasiūlymus patikrinkite, ar įtraukti pagrindo paruošimas, atvežimas, senojo paminklo nuėmimas ir montavimas." },
+        { q: "Ar galima pakeisti tik paminklą, paliekant antkapį?", a: "Dažnai taip. Reikia įvertinti esamą pagrindą, tvirtinimo vietas ir plokščių būklę. Atsiųskite visos kapavietės ir paminklo apačios nuotraukas, kad galėtume aptarti, ką verta palikti." },
         { q: "Kokia paminklo forma ilgaamžiškiausia?", a: "Ilgaamžiškumą lemia ne vien siluetas, bet ir granito storis, konstrukcija, tvirtinimas bei tinkamai paruoštas pagrindas." },
         { q: "Ar galima perkelti seną užrašą į naują kompoziciją?", a: "Galimybė priklauso nuo esamo akmens būklės ir matmenų. Tai vertinama iš nuotraukų ir apžiūros vietoje." },
         { q: "Kaip pasirinkti užrašo spalvą?", a: "Ji turi aiškiai kontrastuoti su granito raštu. Tamsiam akmeniui dažniausiai tinka šviesi ar metalizuota raidė, šviesiam - tamsesnė." }
@@ -239,7 +243,8 @@ export const services = {
       title: "Kapaviečių įrengimas ir atnaujinimas",
       metaTitle: "Kapaviečių įrengimas ir atnaujinimas | Memorialas",
       description: "Vientisas kapavietės įrengimas arba atnaujinimas: kompozicija, pagrindas, granito elementai, paminklas, takelis, užpildas ir užrašai.",
-      lead: "Visą kapavietę vertiname kaip vieną sistemą: nuo pagrindo ir vandens nubėgimo iki paminklo proporcijų, takelio ir lengvos kasdienės priežiūros.",
+      lead: "Įrengiame naujas kapavietes ir atnaujiname šeimos kapus. Pradėkime nuo to, ką norite išsaugoti: paminklą, užrašą, senąjį gėlyną ar takelį.",
+      example: { title: "Ką verta parodyti prieš atnaujinimą?", paragraphs: ["Nufotografuokite kapavietę nuo tako ir iš šono. Jei po lietaus lieka vandens, pravers ir tos vietos nuotrauka. Pažymėkite, kuriuos augalus norite išlaikyti. Gėlynui galima palikti atskirą plotą, o likusią dalį uždengti akmeniu."], project: 8 },
       intro: [
         "Naujos kapavietės įrengimas leidžia iš anksto suderinti konstrukciją, granito elementus ir aplinką. Atnaujinant esamą vietą pirmiausia įvertinama, ką prasminga išsaugoti, o ką saugiau ir estetiškiau keisti.",
         "Sprendimo apimtis gali būti labai skirtinga: nuo paminklo ir bortelių iki pilno dengimo plokštėmis, skaldos zonų, gėlyno ar aplinkinio takelio. Kiekviena dalis turi atlikti konkrečią funkciją."
@@ -255,6 +260,7 @@ export const services = {
     },
     {
       slug: "kapavieciu-dengimas-granitu",
+      example: { title: "Kur palikti angą gėlynui?", paragraphs: ["Prieš pjaunant granito plokštę apsibrėžkite būsimo gėlyno kraštus virvele. Pabandykite pasiekti tolimiausią kampą nuo tako. Jei tenka remtis į paminklą, gėlyną verta susiaurinti arba perkelti arčiau krašto."], project: 8 },
       title: "Kapaviečių dengimas granitu",
       metaTitle: "Kapaviečių dengimas granito plokštėmis | Memorialas",
       description: "Kapaviečių dengimas granito plokštėmis, granito rėmais ar deriniais su skalda ir augalais. Tvarkingi, ilgaamžiai ir lengviau prižiūrimi sprendimai.",
@@ -274,6 +280,7 @@ export const services = {
     },
     {
       slug: "graviravimas-ir-uzrasai",
+      example: { title: "Kai reikia papildyti seną užrašą", paragraphs: ["Nufotografuokite visą paminklą iš priekio ir atskirai vieną eilutę su gerai matomomis raidėmis. Pamatuokite raidės aukštį ir likusį laisvą plotą. Jei yra portretų, naują įrašą verta lygiuoti pagal esamą tekstą, o ne pagal akmens kraštą."], project: 3 },
       title: "Graviravimas ir užrašai",
       metaTitle: "Paminklų graviravimas ir užrašai | Memorialas",
       description: "Vardų, datų, epitafijų, kryžių, portretų ir ornamentų graviravimas granite. Skaitomas maketas, tinkamas kontrastas ir derėjimas su paminklo forma.",
@@ -718,6 +725,7 @@ export const guides = {
       sections: [
         {
           title: "Spalva keičia visos kapavietės nuotaiką",
+          project: 3,
           paragraphs: [
             "Juodas granitas sukuria aiškų ir santūrų foną, todėl ant jo gerai matomi šviesūs užrašai. Pilkas akmuo atrodo minkščiau ir dažnai gražiai dera su želdinimu. Rausvi bei rudi tonai suteikia daugiau šilumos ir išryškina natūralų akmens raštą.",
             "Pavyzdį verta vertinti dienos šviesoje. Tas pats granitas saulėje, pavėsyje ir po lietaus gali atrodyti skirtingai, o nedidelis mėginys ne visada atskleidžia didelės plokštės rašto kryptį."
@@ -746,8 +754,8 @@ export const guides = {
       slug: "kaip-pasirinkti-antkapi",
       title: "Kaip pasirinkti antkapį: nuo vietos iki užrašo",
       metaTitle: "Kaip pasirinkti antkapį ir paminklą | Memorialas",
-      description: "Nuoseklus antkapio pasirinkimo gidas: kapavietės matmenys, taisyklės, proporcijos, granito spalva, priežiūra, paminklo forma ir užrašų skaitomumas.",
-      lead: "Geras sprendimas prasideda nuo vietos ir šeimos poreikių, o ne nuo atsitiktinės gražios nuotraukos. Pirmiausia nustatoma struktūra, tik po to detalės.",
+      description: "Kaip pasirinkti paminklą ir antkapį? Spausdinama atmintinė šeimai: ką pamatuoti kapinėse, ką nufotografuoti ir kaip patikrinti užrašą bei sąmatą.",
+      lead: "Pradėkite nuo kapavietės nuotraukos ir matmenų. Atmintinėje rasite, ką pasižymėti kapinėse ir ką su šeima patikrinti prieš užsakant paminklą.",
       image: 5,
       sections: [
         {
@@ -761,8 +769,9 @@ export const guides = {
           bullets: ["Pilnas dengimas - daugiau tvarkos, mažiau ravėjimo", "Mišrus sprendimas - daugiau švelnumo ir lankstumo", "Atvira žemė - daugiau sezoninės priežiūros"]
         },
         {
-          title: "3. Kurkite aiškią proporcijų hierarchiją",
-          paragraphs: ["Paminklas neturi būti nei per mažas, nei vizualiai per sunkus. Pagrindinis siluetas, horizontalios plokštės ir akcentai turi sudaryti vieną ašį. Dekoras prasmingas tik tada, kai sustiprina atminimo charakterį."],
+          title: "3. Palyginkite paminklo formas",
+          project: 11,
+          paragraphs: ["Pažymėkite būsimo paminklo plotį ir aukštį kapavietės nuotraukoje. Dviejų dalių paminklo aukštesnėje pusėje galima numatyti simbolį, o platesnę palikti vardams. Patikrinkite, ar abi dalys gerai matomos nuo tako."],
           bullets: ["Vienas pagrindinis siluetas", "Vienas dominuojantis granitas", "Pakankamai ramaus ploto vardui ir datoms"]
         },
         {
@@ -812,6 +821,7 @@ export const guides = {
       sections: [
         {
           title: "Medžiagos kiekis ir apdirbimas",
+          project: 9,
           paragraphs: ["Didelės vientisos plokštės, storesni elementai, sudėtingos briaunos ir kelių granito rūšių deriniai reikalauja skirtingo medžiagos bei gamybos kiekio. Natūralaus rašto suderinimas taip pat gali lemti plokščių parinkimą."],
           bullets: ["Kapavietės ir plokščių matmenys", "Granito spalva, storis ir paviršius", "Briaunų, išpjovų ir detalių sudėtingumas"]
         },
@@ -1004,10 +1014,10 @@ export const trustPages = {
       title: "Kontaktai",
       metaTitle: "Kontaktai | Memorialas",
       description: `Susisiekite su Memorialas dėl antkapio, paminklo, kapavietės įrengimo, granito plokščių ar graviravimo. Telefonas ${phonePretty}, el. paštas info@memorialas.lt.`,
-      lead: "Pradėkime nuo trumpo, aiškaus pokalbio. Papasakokite, ar planuojama nauja kapavietė, atnaujinimas, paminklas, dengimas granitu ar užrašų darbai.",
+      lead: "Dėl paminklo gamybos ar kapavietės įrengimo Lietuvoje skambinkite arba rašykite. Nurodykite miestą ar rajoną ir kapinių pavadinimą, kad galėtume patvirtinti, ar galėsime atvykti.",
       sections: [
         { title: "Ką atsiųsti", paragraphs: ["Naudingiausia kapavietės nuotrauka iš kelių kampų, apytiksliai matmenys ir kapinių vieta. Galite pridėti vieną ar du patinkančius darbų pavyzdžius ir parašyti, kiek priežiūros norite skirti ateityje."] },
-        { title: "Ką aptarsime", paragraphs: ["Išsiaiškinsime sprendimo apimtį, granito spalvinę kryptį, paminklo formą, užrašus ir galimus techninius apribojimus. Tikslesni sprendimai priimami tik turint pakankamai informacijos apie vietą."] },
+        { title: "Laiško pavyzdys", paragraphs: ["„Norime atnaujinti šeimos kapavietę. Paminklą paliktume, o vietoj skaldos norėtume granito plokščių su nedideliu gėlynu. Pridedu kapavietės nuotrauką. Ką dar reikėtų pamatuoti?“"] },
         { title: "Kalbos", paragraphs: ["Svetainės informacija pateikiama lietuvių, anglų, rusų ir lenkų kalbomis. Kreipdamiesi galite pasirinkti jums patogiausią kalbą."] }
       ]
     },
@@ -1019,7 +1029,7 @@ export const trustPages = {
       sections: [
         { title: "Kontaktiniai duomenys", paragraphs: ["Kai skambinate ar rašote el. paštu, savanoriškai pateikti duomenys naudojami atsakyti į užklausą ir aptarti galimą projektą. Nesiųskite daugiau asmens duomenų, nei reikia pirminiam pokalbiui.", "Dėl privatumo klausimų galite kreiptis adresu info@memorialas.lt."] },
         { title: "Svetainės analitika", paragraphs: ["Svetainėje įdiegtas Google Analytics 4 matavimo kodas G-GWQ008PKQL. Analitikos saugykla pagal numatytuosius nustatymus neleidžiama, kol nepasirenkate sutikti. Atmetus analitiką, pasirinkimas išsaugomas jūsų naršyklėje, kad pranešimas nebūtų rodomas kiekviename puslapyje.", "Analitinė informacija gali apimti apibendrintus duomenis apie aplankytus puslapius, įrenginio tipą, sąveikas ir apytikslę geografinę sritį. Ji naudojama svetainės veikimui bei turinio naudingumui vertinti."] },
-        { title: "Jūsų pasirinkimas", paragraphs: ["Sutikimo juostoje galite priimti arba atmesti analitiką. Pasirinkimą taip pat galite išvalyti pašalindami svetainės duomenis savo naršyklės nustatymuose. Naršyklė gali suteikti papildomas slapukų ir sekimo ribojimo priemones.", "Ši informacija paskutinį kartą atnaujinta 2026 m. liepos 14 d. Ji gali būti tikslinama pasikeitus svetainės funkcijoms ar naudojamiems paslaugų teikėjams."] }
+        { title: "Jūsų pasirinkimas", paragraphs: ["„Google Analytics“ įkeliame tik gavę jūsų sutikimą. Tada fiksuojame, kuriuos darbus, paslaugas ir gidus renkatės bei ar paspaudžiate telefono arba el. pašto nuorodą. Pokalbių ir laiškų turinio nefiksuojame.", "Sutikimą galite bet kada pakeisti ar atšaukti puslapio apačioje pasirinkę „Analitikos pasirinkimas“. Atnaujinta 2026 m. gruodžio 30 d."] }
       ]
     }
   },
@@ -1054,7 +1064,7 @@ export const trustPages = {
       sections: [
         { title: "Contact information", paragraphs: ["When you call or email, information you provide voluntarily is used to answer the enquiry and discuss a possible project. Please do not send more personal information than necessary for an initial conversation.", "Privacy questions can be sent to info@memorialas.lt."] },
         { title: "Website analytics", paragraphs: ["The site includes Google Analytics 4 measurement ID G-GWQ008PKQL. Analytics storage is denied by default until you choose to accept it. Your choice is kept in browser storage so the notice does not appear on every page.", "Analytics may include aggregated information about viewed pages, device type, interactions and an approximate geographic area. It is used to assess site performance and content usefulness."] },
-        { title: "Your choice", paragraphs: ["The consent notice lets you accept or reject analytics. You can reset the choice by clearing this site's data in your browser. Your browser may provide additional cookie and tracking controls.", "This information was last updated on 14 July 2026 and may change when site features or providers change."] }
+        { title: "Your choice", paragraphs: ["Google Analytics loads only if you agree. We measure project, service and guide selections and phone and email link clicks, not the contents of calls or messages.", "Change or withdraw consent at any time using Analytics choice in the footer. Updated 30 December 2026."] }
       ]
     }
   },
@@ -1089,7 +1099,7 @@ export const trustPages = {
       sections: [
         { title: "Контактные данные", paragraphs: ["Когда вы звоните или пишете, добровольно предоставленные данные используются для ответа и обсуждения проекта. Не отправляйте больше личной информации, чем необходимо для первого разговора.", "Вопросы о конфиденциальности можно направить на info@memorialas.lt."] },
         { title: "Аналитика сайта", paragraphs: ["На сайте установлен Google Analytics 4 с идентификатором G-GWQ008PKQL. Хранилище аналитики по умолчанию запрещено до вашего согласия. Выбор сохраняется в браузере, чтобы уведомление не появлялось на каждой странице.", "Аналитика может включать обобщенные сведения о страницах, типе устройства, взаимодействиях и примерном регионе. Она используется для оценки работы и полезности контента."] },
-        { title: "Ваш выбор", paragraphs: ["В уведомлении можно принять или отклонить аналитику. Сбросить выбор можно, удалив данные сайта в настройках браузера.", "Информация обновлена 14 июля 2026 года и может изменяться вместе с функциями сайта или поставщиками услуг."] }
+        { title: "Ваш выбор", paragraphs: ["Google Analytics загружается только с вашего согласия. Мы учитываем переходы к проектам, услугам и статьям, нажатия на ссылки телефона и электронной почты, но не содержание разговоров и писем.", "Изменить или отозвать согласие можно внизу страницы в разделе «Выбор аналитики». Обновлено 30 декабря 2026 года."] }
       ]
     }
   },
@@ -1124,7 +1134,7 @@ export const trustPages = {
       sections: [
         { title: "Dane kontaktowe", paragraphs: ["Gdy dzwonisz lub piszesz, dobrowolnie podane dane służą do odpowiedzi i omówienia możliwego projektu. Nie przesyłaj więcej danych osobowych, niż potrzeba do pierwszej rozmowy.", "Pytania dotyczące prywatności można wysłać na info@memorialas.lt."] },
         { title: "Analityka strony", paragraphs: ["Strona korzysta z Google Analytics 4 o identyfikatorze G-GWQ008PKQL. Pamięć analityczna jest domyślnie wyłączona do momentu wyrażenia zgody. Wybór zapisuje się w przeglądarce, aby komunikat nie pojawiał się na każdej stronie.", "Analityka może obejmować zagregowane informacje o stronach, urządzeniu, interakcjach i przybliżonym regionie. Służy do oceny działania i przydatności treści."] },
-        { title: "Twój wybór", paragraphs: ["W komunikacie możesz zaakceptować lub odrzucić analitykę. Wybór można zresetować, usuwając dane tej strony w ustawieniach przeglądarki.", "Informacje zaktualizowano 14 lipca 2026 r. i mogą ulec zmianie wraz z funkcjami strony lub dostawcami usług."] }
+        { title: "Twój wybór", paragraphs: ["Google Analytics wczytujemy tylko za Twoją zgodą. Mierzymy wybór realizacji, usług i poradników oraz kliknięcia numeru telefonu lub adresu e-mail, bez treści rozmów i wiadomości.", "Zgodę można zmienić lub wycofać w każdej chwili, wybierając „Wybór analityki” w stopce. Aktualizacja: 30 grudnia 2026 r."] }
       ]
     }
   }

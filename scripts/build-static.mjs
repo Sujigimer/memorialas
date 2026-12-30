@@ -13,7 +13,9 @@ import {
   photoTag,
   portfolioOrder,
   projectCard,
+  organizationSchema,
   sitemapImages,
+  sitemapModified,
   getHomeServicePath
 } from "./build-content-pages.mjs";
 import { guides, phonePretty, services, ui } from "./seo-content.mjs";
@@ -35,35 +37,35 @@ const routes = {
 
 const content = {
   lt: {
-    title: "Memorialas | Modernūs antkapiai, paminklai ir kapaviečių įrengimas",
+    title: "Modernūs paminklai ir antkapiai iš granito | Memorialas",
     description:
-      "Memorialas kuria modernius granitinius antkapius, paminklus ir vientisas kapavietes. Individualus projektavimas, granito plokštės, graviravimas ir pagarbus įrengimas.",
-    ogTitle: "Memorialas | Modernūs antkapiai ir kapaviečių įrengimas",
+      "Modernūs paminklai ir antkapiai iš granito. Palyginkite atliktų darbų nuotraukas, išsirinkite akmenį ir aptarkite paminklo gamybą bei kapavietės įrengimą.",
+    ogTitle: "Modernūs paminklai ir antkapiai iš granito | Memorialas",
     ogDescription:
       "Skoningi granitiniai paminklai, antkapiai ir kapaviečių įrengimas pagal individualų projektą.",
     navLabel: "Pagrindinė navigacija",
     languageLabel: "Kalbos pasirinkimas",
     brandLabel: "Memorialas pradžia",
     nav: { works: "Darbai", services: "Paslaugos", process: "Procesas", faq: "DUK" },
-    heroEyebrow: "Granitiniai paminklai ir antkapiai",
-    heroLead: "Kuriame kapavietes, kuriose gera prisiminti artimuosius. Padedame išsirinkti akmenį, suderinti užrašą ir numatyti vietą gėlėms.",
+    heroEyebrow: "Modernūs paminklai ir antkapiai iš granito",
+    heroLead: "Kuriame jaukias vietas artimųjų atminimui. Kartu parenkame akmenį, deriname paminklo formą, užrašą ir vietą gėlėms.",
     callCta: "Skambinti",
     worksCta: "Peržiūrėti darbus",
     aboutEyebrow: "Akmens studija",
-    aboutTitle: "Modernūs antkapiai, kuriuose jaukumas susitinka su amžinybe.",
+    aboutTitle: "Kas primena jums artimą žmogų?",
     aboutText: [
-      "Memorialas kuria granitinius paminklus ir kapavietes, kurios dera su kapinių aplinka, šeimos istorija ir praktiniu priežiūros ritmu. Mūsų kryptis - švarios proporcijos, kokybiškas poliravimas, tikslus užrašas ir subtilios detalės.",
-      "Dirbame su juodu, pilku, rausvu ir rudu granitu, deriname plokštes, skaldą, bortelius, kryžius, portretus, augalinius motyvus ir graviruotus elementus. Kiekvienas projektas pradedamas nuo pokalbio apie žmogų, vietą ir pageidaujamą nuotaiką."
+      "Kartais užtenka vienos detalės: mėgtos gėlės kontūro akmenyje, atverstos knygos ar kelių brangių žodžių. Nuo tokių prisiminimų ir pradedame pokalbį apie paminklą.",
+      "Jei norisi paprastos formos, siūlome palyginti žemą plokštę ir statų paminklą su šviesaus granito juosta. Šeimos kapavietėje iš anksto numatome, kur tilps visi vardai, o mėgstamoms gėlėms paliekame lengvai pasiekiamą vietą."
     ],
-    catalogTitle: "Atlikti darbai",
-    catalogText: "Palyginkite paminklų formas, granito atspalvius ir skirtingus būdus įrengti gėlyną.",
+    catalogTitle: "Paminklų pavyzdžiai",
+    catalogText: "Palyginkite, kaip atrodo žemas antkapis, dviejų dalių paminklas ir kapavietė su gėlynu.",
     servicesEyebrow: "Paslaugos",
     servicesTitle: "Nuo paminklo gamybos iki kapavietės įrengimo",
     choiceEyebrow: "Kaip pasirinkti",
-    choiceTitle: "Geras paminklas prasideda nuo proporcijos, o ne nuo ornamentų.",
+    choiceTitle: "Kiek vietos palikti gėlėms?",
     choiceText: [
-      "Renkantis antkapį verta pirmiausia įvertinti kapavietės dydį, saulės kryptį, šalia esančius paminklus ir tai, kiek laiko galėsite skirti priežiūrai. Vientisos granito plokštės atrodo architektūriškai ir tvarkingai, o mišrus sprendimas su skalda ar augalais suteikia daugiau švelnumo.",
-      "Užrašai turi būti skaitomi iš natūralaus atstumo. Todėl šriftą, raidžių gylį, spalvą ir religinį ar simbolinį ženklą deriname kartu su akmens faktūra, ne atskirai nuo jos."
+      "Jei artimuosius lankote retai, galima visą kapavietę uždengti granito plokštėmis ir prie paminklo numatyti vietą vazai. Jei norisi kasmet sodinti gėles, patogu palikti atvirą žemės juostą prie tako.",
+      "Pabandykite kapavietės nuotraukoje pažymėti, kur stovės žvakė ir iš kurios pusės laistysite gėles. Taip lengviau nuspręsti, kur baigsis plokštė ir prasidės gėlynas."
     ],
     processEyebrow: "Procesas",
     processTitle: "Nuo pirmo skambučio iki sutvarkytos kapavietės",
@@ -78,7 +80,6 @@ const content = {
     localBusinessDescription:
       "Granitinių antkapių, paminklų ir kapaviečių įrengimo darbai pagal individualų projektą.",
     offerCatalogName: "Memorialas paslaugos",
-    areaServed: "Lietuva",
     illustration: "DI iliustracija",
     images: {
       heroAlt: "Paminklo su angelu ir gėlynu tarp medžių vizualizacija",
@@ -148,7 +149,7 @@ const content = {
       },
       {
         title: "Paminklų gamyba",
-        text: "Vertikalūs paminklai, kryžiai, natūralaus kontūro formos, portretai, dekoratyviniai motyvai ir individualūs užrašai."
+        text: "Gaminame vienos ir kelių dalių paminklus iš granito. Deriname akmens kontūrą, portretus ir užrašus."
       },
       {
         title: "Kapaviečių dengimas granitu",
@@ -187,8 +188,8 @@ const content = {
         a: "Juodas granitas atrodo labai santūriai, pilkas yra švelnesnis, rausvas ar rudas suteikia šilumos. Renkantis svarbu įvertinti užrašo kontrastą, priežiūrą ir bendrą kapinių aplinką."
       },
       {
-        q: "Ar galima sukurti individualų dizainą?",
-        a: "Taip. Deriname formą, spalvą, užrašų šriftus, kryžius, portretus, gamtos motyvus ir bendrą kapavietės išdėstymą."
+        q: "Ar galima užsakyti paminklą pagal nuotrauką?",
+        a: "Taip. Atsiųskite pavyzdį ir parašykite, kas jame patinka: akmens forma, spalva ar raidės. Pagal jūsų kapavietės matmenis aptarsime, ką galima pritaikyti ir kur palikti vietos užrašui."
       },
       {
         q: "Kokios informacijos reikia pradžiai?",
@@ -244,7 +245,6 @@ const content = {
     localBusinessDescription:
       "Granite headstones, memorial monuments and complete grave setting installation based on an individual project.",
     offerCatalogName: "Memorialas services",
-    areaServed: "Lithuania",
     illustration: "AI illustration",
     images: {
       heroAlt: "Illustration of an angel memorial and flower beds among trees",
@@ -398,7 +398,6 @@ const content = {
     localBusinessDescription:
       "Изготовление гранитных надгробий, памятников и комплексное оформление могил по индивидуальному проекту.",
     offerCatalogName: "Услуги Memorialas",
-    areaServed: "Литва",
     illustration: "ИИ-иллюстрация",
     images: {
       heroAlt: "Визуализация памятника с ангелом и цветником среди деревьев",
@@ -552,7 +551,6 @@ const content = {
     localBusinessDescription:
       "Granitowe nagrobki, pomniki i kompletne aranżacje grobów według indywidualnego projektu.",
     offerCatalogName: "Usługi Memorialas",
-    areaServed: "Litwa",
     illustration: "Wizualizacja AI",
     images: {
       heroAlt: "Wizualizacja pomnika z aniołem i kwietnikiem wśród drzew",
@@ -723,22 +721,8 @@ function makeBusinessSchema(lang, copy) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: "Memorialas",
-        url: `${siteUrl}/`,
-        telephone: phoneRaw,
-        email,
-        logo: `${siteUrl}/favicon.svg`,
-        image: `${siteUrl}/assets/images/kapaviete-su-angelu.webp`,
-        areaServed: { "@type": "Country", name: copy.areaServed },
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: phoneRaw,
-          email,
-          contactType: "customer service",
-          availableLanguage: ["Lithuanian", "English", "Russian", "Polish"]
-        },
+        ...organizationSchema(siteUrl, phoneRaw, email, lang, routes),
+        description: copy.localBusinessDescription,
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: copy.offerCatalogName,
@@ -858,7 +842,7 @@ function renderPage(lang) {
               <h2 id="works-title">${escapeHtml(copy.catalogTitle)}</h2>
               <p>${escapeHtml(copy.catalogText)}</p>
             </div>
-            <a class="text-link" href="${homeLinks.works}">${escapeHtml(ui[lang].allWorks)} (${portfolioOrder.length})</a>
+            <a class="text-link" href="${homeLinks.works}">${lang === "lt" ? "Granito paminklai ir kapavietės" : escapeHtml(ui[lang].allWorks)} (${portfolioOrder.length})</a>
           </div>
           <div class="catalog-grid">
             ${portfolioOrder.slice(0, 6).map(index => projectCard(routes, content, lang, index)).join("\n")}
@@ -874,6 +858,7 @@ function renderPage(lang) {
           </div>
           <div class="text-flow" data-reveal>
             ${copy.aboutText.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("\n            ")}
+            ${lang === "lt" ? `<a class="text-link" href="${getServicePath(routes, lang, 1)}">Paminklų gamyba pagal individualų užsakymą</a>` : ""}
           </div>
         </div>
       </section>
@@ -889,7 +874,7 @@ function renderPage(lang) {
               .map(
                 (service, index) => `<article class="service-item" data-reveal>
               <span>${String(index + 1).padStart(2, "0")}</span>
-              <h3>${escapeHtml(service.title)}</h3>
+              <h3><a href="${service.path}">${escapeHtml(service.title)}</a></h3>
               <p>${escapeHtml(service.text)}</p>
               <a class="text-link text-link--light" href="${service.path}">${escapeHtml(ui[lang].viewService)}</a>
             </article>`
@@ -942,7 +927,7 @@ function renderPage(lang) {
             <p>${escapeHtml(ui[lang].index.guidesLead)}</p>
           </div>
           <div class="resource-list">
-            ${[4, 1, 2].map(index => guideCard(routes, lang, index, "h3")).join("\n")}
+            ${[0, 1, 3].map(index => guideCard(routes, lang, index, "h3")).join("\n")}
           </div>
           <div class="section-actions" data-reveal><a class="button button--ink" href="${homeLinks.guides}">${escapeHtml(ui[lang].allGuides)}</a></div>
         </div>
@@ -1012,12 +997,12 @@ function renderPage(lang) {
 </html>
 `;
 
-  return html;
+  return html.replace(/^[ \t]+\n/gm, "");
 }
 
 function renderSitemap(contentGroups) {
   const languages = Object.keys(routes);
-  const homeGroup = { paths: Object.fromEntries(languages.map((lang) => [lang, routes[lang].path])) };
+  const homeGroup = { kind: "home", paths: Object.fromEntries(languages.map((lang) => [lang, routes[lang].path])) };
   const groups = [homeGroup, ...contentGroups];
   const alternateXml = (paths, indent = "    ") =>
     `${languages
@@ -1034,8 +1019,9 @@ ${groups
     languages.map(
       (lang) => `  <url>
     <loc>${siteUrl}${group.paths[lang]}</loc>
+    <lastmod>${sitemapModified(lang, group)}</lastmod>
 ${alternateXml(group.paths, "    ")}
-${(group === homeGroup ? [heroImage, featureImage] : sitemapImages(content, lang, group))
+${(group === homeGroup ? [heroImage, featureImage, ...sitemapImages(content, lang, group)] : sitemapImages(content, lang, group))
   .map(file => `    <image:image><image:loc>${siteUrl}/assets/images/${file}</image:loc></image:image>`)
   .join("\n")}
   </url>`
